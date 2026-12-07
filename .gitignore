@@ -1,2 +1,8 @@
 .DS_Store
 transcripts/
+
+# Python
+__pycache__/
+
+# Tessl local artifacts
+.tessl/
