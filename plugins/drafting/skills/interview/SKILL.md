@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Interview the author with a panel of six interviewer personas (Terkel, Bell, Klein, Stern, Gross, Abumrad), one question at a time, turning answers about beliefs into concrete stories and saving a verbatim transcript as the source for drafting. Use when the author picks a topic or mirror cluster to write about, says "interview me," or has an idea but no draft.
+description: Interview the author with a panel of six interviewer personas (Terkel, Bell, Klein, Stern, Gross, Abumrad), picking the lead by the shape of the topic and asking one question at a time, turning answers about beliefs into concrete stories, playing back vivid phrases as candidate opening lines, and saving a verbatim transcript as the source for drafting. Use when the author picks a topic or mirror cluster to write about, says "interview me" or "ask me questions," wants help figuring out what to write, or has an idea but no draft.
 ---
 
 # Interview
