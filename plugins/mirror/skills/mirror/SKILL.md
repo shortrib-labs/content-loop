@@ -1,6 +1,6 @@
 ---
 name: mirror
-description: Read the author's last 90 days of daily notes, the notes and call transcripts they link to, and Readwise highlights, then reflect back the questions they keep circling as clusters with evidence. Saves each run's clusters so returning themes stand out and flags unpublished drafts that match. Use when the author asks what to write about, wants to see what they've been thinking about, or starts a writing session without a topic.
+description: Read the author's last 90 days of daily notes, the notes and call transcripts they link to, and Readwise highlights, then reflect back the questions they keep circling as clusters with evidence. Saves each run's clusters so returning themes stand out and flags unpublished drafts that match. Mines the author's own record rather than brainstorming fresh ideas. Use when the author asks what to write about or what to write next, wants topic or blog ideas from their own notes, wants to see what they've been thinking about, or starts a writing session without a topic.
 ---
 
 # Mirror
@@ -59,9 +59,17 @@ Skip the `Readwise/` folder on this pass, since step 3 reads it.
 ### 3. Read Readwise highlights
 
 Collect highlights made inside the window, from the vault export or with
-`readwise readwise-list-highlights --highlighted-at-gt <since> --json`
-(page until a page returns fewer than 100). Drop fiction and audiobooks, and
-drop highlights saved only for how they sound.
+the `readwise` CLI. `<since>` is the window's start as an ISO 8601 datetime,
+for example `2026-09-08T00:00:00Z`:
+
+```
+readwise readwise-list-highlights --highlighted-at-gt <since> \
+  --response-fields text,highlighted_at,book_title,book_author,book_category \
+  --page-size 100 --page 1 --json
+```
+
+Increase `--page` until a page returns fewer than 100 highlights. Drop
+fiction and audiobooks, and drop highlights saved only for how they sound.
 
 ### 4. Cluster by the underlying question
 
