@@ -1,0 +1,179 @@
+# Runs the Tessl skill eval when a pull request enters the merge queue, and
+# keeps it out of main when the eval fails.
+#
+# Evals run once per merge, in the merge queue, not on every push to a pull
+# request: each run costs credits. On a pull request the workflow only reports
+# which plugins the merge queue will evaluate, so the required `skill-eval-gate`
+# check passes there and the pull request can enter the queue.
+#
+# A plugin is evaluated when the merge changes one of its skills (any path under
+# `skills/`, or a SKILL.md) and it has eval scenarios (`evals/*/task.md`); see
+# .github/scripts/list-changed-skill-plugins.sh. A plugin passes when every
+# skill variant averages at least MIN_SCORE across its scenarios and scores no
+# lower than the baseline (.github/scripts/skill-eval-score.mjs). An eval that
+# errors, times out, or produces no report fails too.
+#
+# `skill-eval-gate` is the required check, set in the repository ruleset. This
+# workflow has no paths filter, because a required check that never starts
+# leaves the merge queue waiting.
+name: Skill eval
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.merge_group.head_ref || github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  MAX_PLUGINS: 4
+  MIN_SCORE: 80
+  MIN_LIFT: 0
+
+jobs:
+  detect:
+    name: Detect changed skills
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.changed.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: List plugins with changed skills and evals
+        id: changed
+        env:
+          BASE_COMMIT: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          HEAD_COMMIT: ${{ github.event.merge_group.head_sha || github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ALL=$(bash .github/scripts/list-changed-skill-plugins.sh "$BASE_COMMIT" "$HEAD_COMMIT")
+          COUNT=$(jq -r '.plugin_dir | length' <<<"$ALL")
+          if [ "$COUNT" -gt "$MAX_PLUGINS" ]; then
+            echo "::error::$COUNT plugins to evaluate, over the $MAX_PLUGINS-plugin limit. Split the change or raise MAX_PLUGINS."
+            exit 1
+          fi
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No changed skill with eval scenarios; no eval runs." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Plugins to evaluate: $(jq -c '.plugin_dir' <<<"$ALL")" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "matrix=$ALL" >> "$GITHUB_OUTPUT"
+
+  eval:
+    name: Eval ${{ matrix.plugin_dir }}
+    needs: detect
+    if: github.event_name == 'merge_group' && needs.detect.outputs.matrix != '{"plugin_dir":[]}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.detect.outputs.matrix) }}
+    env:
+      TESSL_TOKEN: ${{ secrets.TESSL_TOKEN }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check Tessl token
+        run: test -n "$TESSL_TOKEN"
+
+      - uses: tesslio/setup-tessl@25ec223fc0da33b41b8044ff5ab2b85235f4f91e # v2
+
+      # `tessl eval run` builds commit-fixture archives from the local
+      # repository, and the checkout holds only the merge group head. The token
+      # reaches git only through the fetch's environment, never git config.
+      - name: Fetch commit-fixture refs
+        env:
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/fetch-commit-fixture-refs.sh "$PLUGIN_DIR"
+
+      # GIT_LFS_SKIP_SMUDGE keeps LFS files as pointers when the CLI archives a
+      # fixture commit; the runner has no LFS credentials.
+      - name: Run eval
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+          HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/skill-eval"
+          mkdir -p "$OUT"
+          tessl eval run "$PLUGIN_DIR" --json --wait-timeout 100m \
+            --label "merge queue ${HEAD_SHA:0:12}" > "$OUT/run.json"
+          jq -r '.[]?.evalRunId // empty' "$OUT/run.json" | while read -r ID; do
+            if [[ "$ID" =~ ^[0-9a-f-]+$ ]]; then
+              tessl eval view "$ID" --json > "$OUT/view-$ID.json"
+            fi
+          done
+
+      - name: Check the score
+        env:
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          VIEWS=("$RUNNER_TEMP"/skill-eval/view-*.json)
+          if [ "${#VIEWS[@]}" -eq 0 ]; then
+            echo "::error::The eval finished but produced no report."
+            exit 1
+          fi
+          node .github/scripts/skill-eval-score.mjs "$PLUGIN_DIR" "${VIEWS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Name the report artifact
+        id: artifact
+        if: ${{ !cancelled() }}
+        env:
+          PLUGIN_DIR: ${{ matrix.plugin_dir }}
+        run: echo "name=skill-eval-report-${PLUGIN_DIR//\//_}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ runner.temp }}/skill-eval
+          if-no-files-found: warn
+          retention-days: 14
+
+  # The required check. Passes on pull requests (the eval runs in the merge
+  # queue) and when no changed plugin has eval scenarios; otherwise passes only
+  # when every eval job passed.
+  skill-eval-gate:
+    needs: [detect, eval]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Decide
+        env:
+          EVENT: ${{ github.event_name }}
+          DETECT: ${{ needs.detect.result }}
+          EVAL: ${{ needs.eval.result }}
+          MATRIX: ${{ needs.detect.outputs.matrix }}
+        run: |
+          if [ "$DETECT" != "success" ]; then
+            echo "::error::Detecting changed skills failed."
+            exit 1
+          fi
+          if [ "$MATRIX" = '{"plugin_dir":[]}' ]; then
+            echo "No changed skill with eval scenarios; nothing to gate."
+            exit 0
+          fi
+          if [ "$EVENT" = "pull_request" ]; then
+            echo "The merge queue will evaluate: $MATRIX"
+            exit 0
+          fi
+          if [ "$EVAL" != "success" ]; then
+            echo "::error::The skill eval failed ($EVAL). See each Eval job's summary for scores."
+            exit 1
+          fi
+          echo "Every changed plugin passed its skill eval."
