@@ -1,6 +1,6 @@
 ---
 name: lessons
-description: Compare a published piece against the draft it started from and propose new content lessons and allergy-list entries for the author to approve. Use by hand after publishing something that began as a machine draft, or when the author catches an AI-ism or a correction they never want to make again.
+description: Compare a published piece against the draft it started from, diff the changes by meaning, sort the habits behind them into content lessons and allergy-list entries, check both lists for duplicates, and propose new entries for the author to approve. Use by hand after publishing a post or article that began as a machine draft, or when the author catches an AI-ism, wants to ban a phrase, or names a writing lesson or correction they never want to make again.
 ---
 
 # Lessons
