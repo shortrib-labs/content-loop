@@ -1,6 +1,5 @@
 {
   "name": "review",
-  "version": "0.1.0",
   "description": "Review lenses that flag without scoring: allergist, taste, and guardrails.",
   "author": {
     "name": "Chuck D'Antonio",

@@ -1,0 +1,13 @@
+{
+  "name": "shortrib-labs/drafting",
+  "version": "0.0.0",
+  "description": "Interview the author, then draft only from their own words. Optional research brief first.",
+  "private": true,
+  "author": {
+    "name": "Chuck D'Antonio",
+    "url": "https://github.com/crdant"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/shortrib-labs/content-loop",
+  "skills": "./skills/"
+}

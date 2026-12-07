@@ -30,8 +30,7 @@ engines, scoring, Slack mechanics, and auto-publishing are gone.
 
 Every PR that touches a `SKILL.md` gets a Tessl skill review
 (`.github/workflows/skill-review.yml`) against the Shortrib Labs org. The
-results show up as a PR comment and under **Assessments** in Tessl. Nothing
-is published to the Tessl registry.
+results show up as a PR comment and under **Assessments** in Tessl.
 
 To raise a low score:
 
@@ -45,6 +44,38 @@ tessl review fix plugins/<plugin>/skills/<skill> --workspace shortrib-labs
 guide to setting this up, and
 [`docs/guardrails-lens-demo.mp4`](docs/guardrails-lens-demo.mp4) shows the
 loop end to end on `guardrails-lens`.
+
+## Skill evals
+
+Evals run in the merge queue, once per merge rather than on every push. When a
+merge changes a skill in a plugin that has eval scenarios
+(`plugins/<plugin>/evals/*/task.md`), `.github/workflows/skill-eval.yml` runs
+`tessl eval run` on that plugin. The merge fails if the skill's mean score is
+below 80% or below the no-skill baseline. Scores land in each Eval job's
+summary, and the full reports are attached to the run as artifacts. A plugin
+with no scenarios isn't evaluated.
+
+`skill-eval-gate` and `validate` are the required checks, set in the
+repository ruleset for `main` along with the merge queue.
+
+## Releases
+
+A merge to `main` publishes each changed plugin to the Tessl registry
+(`.github/workflows/publish-plugin.yml`), tags it `<plugin>-v<version>`, and
+waits for registry moderation. A `release:major`, `release:minor`,
+`release:patch`, or `release:none` label on the PR picks the bump. A PR that
+changes `plugins/<name>/` needs exactly one, and `validate` fails without it.
+
+The version comes from the registry's latest plus the bump, so neither
+manifest carries a real one. `.tessl-plugin/plugin.json` holds the placeholder
+`0.0.0`. `.claude-plugin/plugin.json` has no `version`, so Claude Code uses the
+commit SHA and marketplace users pick up every change.
+
+To publish by hand, run the **Publish plugin** workflow, or dry-run locally:
+
+```
+DRY_RUN=true scripts/publish-plugins.sh plugins/<plugin> patch
+```
 
 ## License and disclosures
 

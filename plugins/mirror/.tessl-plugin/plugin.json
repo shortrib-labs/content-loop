@@ -1,0 +1,13 @@
+{
+  "name": "shortrib-labs/mirror",
+  "version": "0.0.0",
+  "description": "Reflects back the questions the author keeps circling, from daily notes, linked calls, and Readwise.",
+  "private": true,
+  "author": {
+    "name": "Chuck D'Antonio",
+    "url": "https://github.com/crdant"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/shortrib-labs/content-loop",
+  "skills": "./skills/"
+}

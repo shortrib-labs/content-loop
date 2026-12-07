@@ -1,6 +1,5 @@
 {
   "name": "mirror",
-  "version": "0.1.0",
   "description": "Reflects back the questions the author keeps circling, from daily notes, linked calls, and Readwise.",
   "author": {
     "name": "Chuck D'Antonio",
