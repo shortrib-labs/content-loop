@@ -50,8 +50,10 @@ loop end to end on `guardrails-lens`.
 Evals run in the merge queue, once per merge rather than on every push. When a
 merge changes a skill in a plugin that has eval scenarios
 (`plugins/<plugin>/evals/*/task.md`), `.github/workflows/skill-eval.yml` runs
-`tessl eval run` on that plugin. The merge fails if the skill's mean score is
-below 80% or below the no-skill baseline. Scores land in each Eval job's
+`tessl eval run` on that plugin with every variant in `evals/model-matrix.json`:
+Opus 5.5 and Sonnet 5.5 in Claude Code, GPT-6.2 Astra and GPT-6.1 Terra in
+Codex, each with and without the plugin. The merge fails if any model averages
+below 80% with the plugin, or scores lower with it than without. Scores land in each Eval job's
 summary, and the full reports are attached to the run as artifacts. A plugin
 with no scenarios isn't evaluated.
 
