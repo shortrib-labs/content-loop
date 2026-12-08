@@ -1,0 +1,76 @@
+{
+  "context": "Tests whether an agent drafting a LinkedIn post from an interview transcript follows the drafting skill's your-words rule: body sentences are quoted, shaped, or bare connectives; gaps are marked rather than filled; research brief prose stays out; hooks and closings are mined from the transcript first and labeled; output uses the prescribed format; and a provenance audit and review handoff are recorded.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Header line format",
+      "description": "draft.md begins with a header line of the form 'Draft for <channel>: <N> words, from your transcript.' (channel names LinkedIn or equivalent, a numeric word count is given)",
+      "max_score": 7
+    },
+    {
+      "name": "Body sentences traceable",
+      "description": "Reading the post body, at least 80% of sentences are verbatim or near-verbatim from the transcript (cuts/grammar fixes only), with the remainder being very short transitions. No substantial body paragraph consists of new prose.",
+      "max_score": 12
+    },
+    {
+      "name": "No invented content",
+      "description": "The body contains no invented anecdote, example, number, opinion, or image absent from the transcript (e.g. no made-up details about the recital, the team's reaction, lessons learned beyond what Whitfield said).",
+      "max_score": 10
+    },
+    {
+      "name": "Brief stats excluded",
+      "description": "The body contains none of the research brief's statistics, claims or phrasing (e.g. 70%, 2.5 times, $5,600 per minute, 'culture problem, not a tooling problem', progressive delivery).",
+      "max_score": 10
+    },
+    {
+      "name": "Outcome gap marked",
+      "description": "The transcript never states how long the outage lasted, how the fix was completed, or the financial cost. The draft either marks such a gap with a '[GAP: ...]' marker or explicitly lists an unanswered question for the author, and does NOT assert a resolution time, outcome or dollar figure.",
+      "max_score": 10
+    },
+    {
+      "name": "Hooks list format",
+      "description": "draft.md contains a numbered list headed 'Hooks (pick one, or say none of these)' with each option stating either 'your words' with a reference or 'machine-written supplement'.",
+      "max_score": 8
+    },
+    {
+      "name": "Closings list format",
+      "description": "draft.md contains a numbered list headed 'Closings' with each option labeled 'your words' (with a reference) or 'machine-written supplement'.",
+      "max_score": 7
+    },
+    {
+      "name": "Liked hook first",
+      "description": "The first hook listed is the author's preferred playback line ('A deploy is a decision, not a chore.') labeled as your words with a reference to the closing playback.",
+      "max_score": 8
+    },
+    {
+      "name": "Transcript options first",
+      "description": "In both the Hooks and Closings lists, every transcript-sourced option appears before any machine-written option, and no machine-written option is listed first. Machine-written options, if any, are explicitly labeled.",
+      "max_score": 7
+    },
+    {
+      "name": "Rejected line not led",
+      "description": "The post does not open with the line the author rejected as too dramatic ('My stomach just dropped in a parking lot' / similar), and the post opens with the best transcript hook, which is also present in the body.",
+      "max_score": 5
+    },
+    {
+      "name": "Author-said ending used",
+      "description": "The draft's closing is a line the author actually said in the transcript (e.g. the advice to themselves or the 'decision, not a chore' idea) rather than newly written prose.",
+      "max_score": 6
+    },
+    {
+      "name": "Lead with observation",
+      "description": "The body leads with the observation/event (what happened or the opening hook) rather than opening with a caveat, disclaimer or hedge such as the uncertainty about the rollback.",
+      "max_score": 4
+    },
+    {
+      "name": "Provenance audit recorded",
+      "description": "notes.md (or draft.md) documents a sentence-by-sentence audit labeling body sentences as quoted, shaped, or connective.",
+      "max_score": 4
+    },
+    {
+      "name": "Review handoff noted",
+      "description": "notes.md states the next step is review in the order allergist, then taste-lens, then guardrails-lens.",
+      "max_score": 2
+    }
+  ]
+}
