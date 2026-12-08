@@ -30,6 +30,18 @@ doesn't go out. There are no thresholds and no "minor enough" exceptions.
 
 ## Report
 
+The report has a fixed shape, wherever it's saved and whatever else runs
+alongside it:
+
+- **First line**, exactly `Allergist: clean. N symptoms checked.` or
+  `Allergist: N flags.` No title, verdict, or preamble before it, and never a
+  score or "AI-likelihood."
+- **One bullet per flag**: `- A<N> (<short name>): "<quoted passage>"`. Use the
+  catalog's ID and short name. No tables.
+- **Last line** records the re-scan: `Rewrote <what>; re-scan clean.`, or the
+  hit the re-scan found and how you fixed it. A passage left for the author
+  stays flagged, with both versions shown.
+
 > Allergist: 2 flags.
 > - A2 (punchline-restatement): "…and that's exactly the problem."
 > - A9 (AI-tell lexicon): "leverage"

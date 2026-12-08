@@ -11,8 +11,11 @@ through the allergist.
 ## Stay in your lane
 
 The allergist owns every entry in its allergy list. If one of those reaches
-this lens, the allergist missed it. Send the draft back rather than flagging it
-here.
+this lens, the allergist missed it. Don't flag it or rewrite it here. List it
+after the flags as `Sent back to the allergist: "<quote>"`.
+
+Spelling, typos, and grammar aren't taste flags either. This lens is a style
+pass, not a proofread, so leave them out of the report.
 
 ## The sentence standard
 
@@ -68,6 +71,15 @@ Flag a fix that damages any of these:
   their wording wins over any rule here.
 
 ## Report
+
+The report has a fixed shape, wherever it's saved and whatever else runs
+alongside it:
+
+- **First line**, exactly `Taste: pass. Underline sentence: "<quote>"` or
+  `Taste: N flags.` No title or section headings before it, and never a score.
+- **One bullet per flag**: `- <check name>: "<quoted passage>"`, plus a short
+  fix when it isn't obvious.
+- **Then** any `Sent back to the allergist:` lines.
 
 > Taste: pass. Underline sentence: "…"
 

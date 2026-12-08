@@ -1,6 +1,6 @@
 ---
 name: guardrails-lens
-description: "Argument check first: scan a draft in three passes for argument problems (straw men, false binaries, AI determinism, stakes inflation), then clarity and evidence gaps, then structural mechanics, logging each finding with location, verbatim line, diagnosis, and suggested fix. Flags, never scores. Use when the user asks to review, fact-check, tighten, or edit a draft before publishing — 'review my writing', 'edit my essay', 'argument check'. Runs as the last review lens on a draft, after the allergist and taste-lens."
+description: "Argument and evidence check: scan a draft in three passes, clarity and evidence gaps, then argument problems (straw men, false binaries, AI determinism, stakes inflation), then structural mechanics, logging each finding with location, verbatim line, diagnosis, and suggested fix. Flags, never scores. Use when the user asks to review, fact-check, tighten, or edit a draft before publishing — 'review my writing', 'edit my essay', 'argument check'. Runs as the last review lens on a draft, after the allergist and taste-lens."
 ---
 
 # Guardrails lens
@@ -14,7 +14,9 @@ whole draft. The drafter fixes each finding under the your-words rule.
 The allergist owns its allergy list (reversals, redirects, fortune-cookie
 closes, pseudo-Q&A, "Maybe" anaphora, the lexicon, unsourced numbers). The
 taste lens owns hedges, filler, and word-level style. A survivor from either
-means that lens missed it. Send the draft back instead of duplicating the flag.
+means that lens missed it. Don't log it as a finding or count it. Note it once
+at the end of the report as `Sent back to the allergist: "<quote>"` (or to the
+taste lens).
 
 ## Pass 1: Clarity and evidence
 
@@ -56,9 +58,18 @@ means that lens missed it. Send the draft back instead of duplicating the flag.
 
 ## Logging
 
-Make three full passes, one per category. For each finding, record the check
-name, location, the offending line verbatim, a one-sentence diagnosis, and a
-suggested fix.
+Make three full passes, one per category, and log them as three sections:
+**Pass 1: Clarity and evidence**, **Pass 2: Argument**, **Pass 3: Structure**.
+The log holds this lens's passes only. If other lenses ran on the same draft,
+their work goes in their own reports, not in these sections.
+
+Every finding records all five fields, even when the fix seems obvious:
+
+- **Check**: the check name from the list above.
+- **Location**: paragraph or section, such as ¶4.
+- **Line**: the offending text, quoted verbatim.
+- **Diagnosis**: one sentence on what's wrong.
+- **Fix**: one suggested fix.
 
 A recurring failure with no home in this lens or the allergy list goes under
 **Watch-items** at the bottom. Hand watch-items to the `lessons` skill. Never
@@ -66,7 +77,18 @@ edit this file or the allergy list from here.
 
 ## Report
 
-Lead with the findings and skip the preamble.
+The report has a fixed shape, wherever it's saved and whatever else runs
+alongside it:
+
+- **First line**, exactly `Guardrails: clean. Watch-items: none.` or
+  `Guardrails: N flags.` No title, verdict, or preamble before it.
+- **Under 10 findings**, list each one under its pass heading, as in the
+  example below.
+- **10 or more findings**, don't list them. The log has them. Give the counts
+  per pass, name the top three patterns, and recommend a structural revision
+  before any line edits.
+- **Last line**, exactly `Watch-items: none` or `Watch-items:` followed by the
+  items.
 
 > Guardrails: clean. Watch-items: none.
 
@@ -79,6 +101,3 @@ Lead with the findings and skip the preamble.
 > - False universality (¶7): "every platform team ends up here." Scope it to the teams you watched.
 >
 > Watch-items: none
-
-With 10 or more findings, skip the full list. Summarize the counts and top
-three patterns, and recommend a structural revision before any line edits.
