@@ -1,0 +1,54 @@
+[
+  {
+    "label": "opus-5-5-skill",
+    "agent": "claude",
+    "model": "claude-opus-5-5"
+  },
+  {
+    "label": "opus-5-5-baseline",
+    "agent": "claude",
+    "model": "claude-opus-5-5",
+    "fixtures": {
+      "context": null
+    }
+  },
+  {
+    "label": "sonnet-5-5-skill",
+    "agent": "claude",
+    "model": "claude-sonnet-5-5"
+  },
+  {
+    "label": "sonnet-5-5-baseline",
+    "agent": "claude",
+    "model": "claude-sonnet-5-5",
+    "fixtures": {
+      "context": null
+    }
+  },
+  {
+    "label": "astra-6-2-skill",
+    "agent": "codex",
+    "model": "gpt-6.2-astra"
+  },
+  {
+    "label": "astra-6-2-baseline",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "fixtures": {
+      "context": null
+    }
+  },
+  {
+    "label": "terra-6-1-skill",
+    "agent": "codex",
+    "model": "gpt-6.1-terra"
+  },
+  {
+    "label": "terra-6-1-baseline",
+    "agent": "codex",
+    "model": "gpt-6.1-terra",
+    "fixtures": {
+      "context": null
+    }
+  }
+]

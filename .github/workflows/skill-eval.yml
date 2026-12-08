@@ -8,10 +8,11 @@
 #
 # A plugin is evaluated when the merge changes one of its skills (any path under
 # `skills/`, or a SKILL.md) and it has eval scenarios (`evals/*/task.md`); see
-# .github/scripts/list-changed-skill-plugins.sh. A plugin passes when every
-# skill variant averages at least MIN_SCORE across its scenarios and scores no
-# lower than the baseline (.github/scripts/skill-eval-score.mjs). An eval that
-# errors, times out, or produces no report fails too.
+# .github/scripts/list-changed-skill-plugins.sh. The eval runs each model in
+# evals/model-matrix.json with and without the plugin. A plugin passes when
+# every model averages at least MIN_SCORE with the plugin and scores no lower
+# than it does without (.github/scripts/skill-eval-score.mjs). An eval that
+# produces no report, or leaves a with-plugin attempt unscored, fails too.
 #
 # `skill-eval-gate` is the required check, set in the repository ruleset. This
 # workflow has no paths filter, because a required check that never starts
@@ -97,6 +98,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: bash .github/scripts/fetch-commit-fixture-refs.sh "$PLUGIN_DIR"
 
+      # Runs every variant in evals/model-matrix.json: each model with and
+      # without the plugin. `tessl eval run` exits non-zero when any single
+      # attempt fails, even a baseline one, so its status is reported but not
+      # fatal; the score check below decides, and fails when a skill variant
+      # is missing a score.
+      #
       # GIT_LFS_SKIP_SMUDGE keeps LFS files as pointers when the CLI archives a
       # fixture commit; the runner has no LFS credentials.
       - name: Run eval
@@ -105,11 +112,16 @@ jobs:
           PLUGIN_DIR: ${{ matrix.plugin_dir }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           OUT="$RUNNER_TEMP/skill-eval"
           mkdir -p "$OUT"
-          tessl eval run "$PLUGIN_DIR" --json --wait-timeout 100m \
+          tessl eval run "$PLUGIN_DIR" --variant-json evals/model-matrix.json \
+            --json --yes --wait-timeout 100m \
             --label "merge queue ${HEAD_SHA:0:12}" > "$OUT/run.json"
+          STATUS=$?
+          if [ "$STATUS" -ne 0 ]; then
+            echo "::warning::tessl eval run exited $STATUS; the score check decides whether enough attempts scored."
+          fi
           jq -r '.[]?.evalRunId // empty' "$OUT/run.json" | while read -r ID; do
             if [[ "$ID" =~ ^[0-9a-f-]+$ ]]; then
               tessl eval view "$ID" --json > "$OUT/view-$ID.json"
