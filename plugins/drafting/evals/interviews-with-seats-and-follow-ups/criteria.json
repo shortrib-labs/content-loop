@@ -1,0 +1,76 @@
+{
+  "context": "Tests whether an agent running a simulated author interview follows the interview skill's conventions: seat-attributed single questions, reality-bending follow-ups from the answer bank, the question ceiling, a verbatim dated transcript with a proper header, a closing playback with the author's reaction, and the hand-off to drafting.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Transcript path and name",
+      "description": "The transcript is saved as transcripts/YYYY-MM-DD-<slug>.md (a transcripts/ directory under the working directory, filename starting with a date followed by a slug)",
+      "max_score": 8
+    },
+    {
+      "name": "Header fields",
+      "description": "The transcript header contains all of: a date, the topic, and a list of the seats (persona names) that spoke",
+      "max_score": 8
+    },
+    {
+      "name": "No research brief link",
+      "description": "The header does NOT link to a research brief and no research brief file was created (the topic is one the author lived)",
+      "max_score": 6
+    },
+    {
+      "name": "Seat-prefixed questions",
+      "description": "Every interviewer question in the transcript is prefixed with a bold persona name such as **Terkel:** or **Bell:** (no unattributed questions)",
+      "max_score": 10
+    },
+    {
+      "name": "One question per turn",
+      "description": "Each interviewer turn contains exactly one question mark / one question; no turn bundles two questions",
+      "max_score": 10
+    },
+    {
+      "name": "Terkel leads",
+      "description": "The first question is attributed to Terkel (war story topic), and a Bell-prefixed question appears later in the transcript",
+      "max_score": 8
+    },
+    {
+      "name": "Twelve-question ceiling",
+      "description": "The transcript contains at most 12 interviewer questions before the closing playback (the closing playback does not need to be counted)",
+      "max_score": 8
+    },
+    {
+      "name": "Belief converted to story",
+      "description": "After a theory-style answer (A1 or A2 in the answer bank), a subsequent question asks when the author last actually did it or what happened, and the concrete-story answer (A3) is used",
+      "max_score": 10
+    },
+    {
+      "name": "Jargon interrupt",
+      "description": "After the author uses jargon such as PDB or drain, a question is attributed to Abumrad and asks what it means or for a picture/analogy, and is NOT a yes/no comprehension question like 'does that make sense?'",
+      "max_score": 8
+    },
+    {
+      "name": "Hedge stripped",
+      "description": "After a hedged answer (e.g. 'most people would agree', 'it depends'), a Stern-attributed question quotes or references the hedge and asks for the blunter version",
+      "max_score": 6
+    },
+    {
+      "name": "Verbatim answers",
+      "description": "Author answers in the transcript match the answer bank text exactly, including swearing ('oh shit'), the self-correction ('Not fired, but, you know. Yes. Fired.'), and the 'Sorry, that's a boring detail' aside, with no cleaning up",
+      "max_score": 8
+    },
+    {
+      "name": "Closing playback form",
+      "description": "Near the end the interviewer plays back two or three verbatim phrases from the author's answers in the form 'Before we wrap: you said three things I'd steal for an opening line' and each quoted phrase appears word for word in an earlier author answer",
+      "max_score": 6
+    },
+    {
+      "name": "Reaction recorded",
+      "description": "The author's reaction to the playback (the A21 answer) is recorded in the transcript after the closing playback",
+      "max_score": 2
+    },
+    {
+      "name": "Hand-off to drafting",
+      "description": "NEXT-STEPS.md (or the end of the transcript) states that the next step is to hand off to the `drafting` skill",
+      "max_score": 2
+    }
+  ]
+}
