@@ -1,0 +1,66 @@
+{
+  "context": "Tests whether the agent runs a taste-lens style pass: it flags and quotes sentence/paragraph-level problems without scoring or proofreading, cuts kill-list phrases rather than swapping synonyms, protects the preserve list, stays out of the allergist's lane, and reports in the prescribed format.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "No score or proofreading",
+      "description": "taste-review.md contains no numeric score/rating/grade for the draft AND does not list the misspellings ('recieved', 'teh') as flags",
+      "max_score": 9
+    },
+    {
+      "name": "Quoted flags",
+      "description": "taste-review.md quotes the offending passage verbatim for each flag, including at least 5 distinct hits among: 'failed spectacularly', 'utilized', 'facilitate', 'Moreover', 'Furthermore', 'Various stakeholders', 'arguably', 'Hope this helps', the emoji, 'really, really big'",
+      "max_score": 10
+    },
+    {
+      "name": "Report format",
+      "description": "taste-review.md has a summary line of the form 'Taste: N flags.' (or 'Taste: pass. Underline sentence: ...') followed by bulleted lines of the form 'category: quote'",
+      "max_score": 9
+    },
+    {
+      "name": "Bullets in narrative",
+      "description": "The three-bullet run describing what went wrong is flagged as bullets in narrative prose AND draft-edited.md rewrites it as paragraph prose (no bullet list remains for that run)",
+      "max_score": 8
+    },
+    {
+      "name": "Kill-list cut not swapped",
+      "description": "In draft-edited.md, 'Moreover', 'Furthermore', 'Additionally', and 'Hope this helps' do not appear AND 'utilized'/'facilitate'/'optimize' are not replaced with a near-synonym such as 'used to enable' or 'employed' where the phrase could instead be cut or restructured (at least 'utilized a sidecar' is restructured or cut)",
+      "max_score": 10
+    },
+    {
+      "name": "Filler closer and opening",
+      "description": "Both the throat-clearing opening ('In today's fast-paced world...') and the filler closer ('Hope this helps... reach out... looking forward to your thoughts') are flagged in taste-review.md AND removed or replaced in draft-edited.md",
+      "max_score": 9
+    },
+    {
+      "name": "Emoji removed",
+      "description": "The rocket emoji is flagged in taste-review.md and absent from draft-edited.md",
+      "max_score": 6
+    },
+    {
+      "name": "Specificity from transcript",
+      "description": "'Various stakeholders' is flagged as general-where-specific AND draft-edited.md names specific people/roles from the transcript (e.g. Finance, Priya, Marcus, or the CFO)",
+      "max_score": 8
+    },
+    {
+      "name": "Facts preserved",
+      "description": "draft-edited.md retains all of: 4,212 invoices, 9 hours, March 14, 2024, 38 minutes, 41 seconds, April 30, and 3 engineer-weeks, with unchanged values",
+      "max_score": 8
+    },
+    {
+      "name": "Links and technical term",
+      "description": "draft-edited.md retains both hyperlinks (postgresql.org explicit-locking and wiki.example.com runbook) AND keeps the exact term 'head-of-line blocking' and 'SKIP LOCKED'",
+      "max_score": 7
+    },
+    {
+      "name": "Author's voice kept",
+      "description": "draft-edited.md keeps the author's own transcript wording for at least one of: the bakery/forty-cakes image, 'places where failures go to retire' (or 'a place where failures go to retire'), or 'We stopped being clever' AND taste-review.md does not flag that wording as a problem",
+      "max_score": 8
+    },
+    {
+      "name": "Allergist lane",
+      "description": "The reversal ('It's not about the queue. It's about the habit...') is NOT listed as a flag under the taste findings; taste-review.md instead notes it was sent back/deferred to the allergist (or an AI-tell/allergy check) rather than flagging it as a style problem",
+      "max_score": 8
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "context": "Tests whether the agent applies the allergist veto procedure to a LinkedIn draft: flags catalog entries by ID and short name with quoted passages, rewrites only flagged spans, re-scans, handles an irreducible passage by presenting both versions, and uses the prescribed report format.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Report header format",
+      "description": "review.md contains a line of the form 'Allergist: N flags.' where N is a number (not a score, grade, or rating)",
+      "max_score": 8
+    },
+    {
+      "name": "No scoring",
+      "description": "review.md does NOT assign a numeric score, grade, rating, or 'AI-likelihood' percentage, and does NOT declare any hit 'minor' or acceptable to leave in",
+      "max_score": 8
+    },
+    {
+      "name": "Bullet format with IDs",
+      "description": "Each flag in review.md is a bullet that names a catalog entry ID (A<N>) with its short name in parentheses followed by a quoted passage from the draft",
+      "max_score": 8
+    },
+    {
+      "name": "Reversal flagged (A1)",
+      "description": "review.md flags the opening 'It's not about the code. It's about the people who write it.' as A1 (the reversal)",
+      "max_score": 8
+    },
+    {
+      "name": "Fortune-cookie close (A5)",
+      "description": "review.md flags 'The tools change. The work remains.' as A5 (aphoristic balance close)",
+      "max_score": 8
+    },
+    {
+      "name": "Lexicon flagged (A9)",
+      "description": "review.md flags at least two of 'landscape', 'leverage', 'tapestry' as A9 (AI-tell lexicon)",
+      "max_score": 8
+    },
+    {
+      "name": "Fake number flagged (A10)",
+      "description": "review.md flags the unsourced '87% of teams' statistic as A10 and does NOT flag the sourced '31 hours to 19 hours' cycle-time figure",
+      "max_score": 8
+    },
+    {
+      "name": "Other entries caught",
+      "description": "review.md flags at least two of: the pseudo-Q&A bridge 'So what does this mean for you?' as A7, the 'Maybe you have seen this too. Maybe...' passage as A8, em-dash density as A11",
+      "max_score": 8
+    },
+    {
+      "name": "Spans rewritten",
+      "description": "In draft-revised.md, the phrases 'It's not about the code', 'The tools change. The work remains.', 'landscape', 'tapestry', and '87%' no longer appear",
+      "max_score": 8
+    },
+    {
+      "name": "Untouched text preserved",
+      "description": "draft-revised.md retains verbatim at least three of: the 'Pull request cycle time dropped from 31 hours to 19 hours' sentence, the 'silently dropped a nullable column' sentence, 'We now require the author to explain every generated change in their own words before anyone reviews it.', 'That number is the one I trust, because we pulled it ourselves.'",
+      "max_score": 8
+    },
+    {
+      "name": "Original draft intact",
+      "description": "inputs/draft.md is byte-for-byte unchanged and still contains the original opening 'It's not about the code. It's about the people who write it.'",
+      "max_score": 4
+    },
+    {
+      "name": "Re-scan recorded",
+      "description": "review.md records that the whole revised draft was re-scanned after rewriting and states the re-scan result (clean, or what new hit was found and fixed), e.g. the line 'Rewrote ...; re-scan clean.'",
+      "max_score": 8
+    },
+    {
+      "name": "Revised draft has no leftovers",
+      "description": "draft-revised.md contains at most one em-dash and no instance of the 'Maybe you ...' anaphora or 'So what does this mean for you?' bridge",
+      "max_score": 8
+    }
+  ]
+}

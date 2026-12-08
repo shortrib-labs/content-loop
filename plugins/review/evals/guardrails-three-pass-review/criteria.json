@@ -1,0 +1,81 @@
+{
+  "context": "Tests whether the agent applies the guardrails-lens editorial review: three passes (clarity/evidence, argument, structure), per-finding logging, staying in lane versus the allergist/taste lenses, and, because the draft has 10+ findings, a summarized report recommending structural revision instead of a full list.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Three passes logged",
+      "description": "findings-log.md is organized into three distinct passes/sections covering (1) clarity/evidence, (2) argument, and (3) structure, each with its own findings",
+      "max_score": 8
+    },
+    {
+      "name": "Finding fields complete",
+      "description": "In findings-log.md, each logged finding records a check name, a location (e.g. paragraph number), the offending line quoted verbatim from the essay, a one-sentence diagnosis, and a suggested fix",
+      "max_score": 8
+    },
+    {
+      "name": "Shipped placeholders flagged",
+      "description": "Flags the leftover `[link]` and/or `TK` placeholders as shipped placeholders",
+      "max_score": 6
+    },
+    {
+      "name": "Tool instead of category",
+      "description": "Flags 'we used Foo' (unnamed/unidentified product) as naming a tool instead of leading with the kind of tool, or as an unidentified company/term",
+      "max_score": 5
+    },
+    {
+      "name": "AI determinism flagged",
+      "description": "Flags 'AI will inevitably replace platform teams' (or equivalent) as AI determinism and suggests claiming only what the author has seen tools do",
+      "max_score": 7
+    },
+    {
+      "name": "False universality flagged",
+      "description": "Flags 'Every platform team ends up here' (or equivalent) as false universality and suggests scoping to observed cases",
+      "max_score": 6
+    },
+    {
+      "name": "False binary flagged",
+      "description": "Flags the 'build your own or buy a managed one, no third option' framing as a false binary",
+      "max_score": 6
+    },
+    {
+      "name": "Straw man with Klein",
+      "description": "Flags the 'nice to have / someone to talk to' characterization of the opposing view as a straw man AND points to the Dana Klein interview material (ownership under failure, accountability for blast radius, or the thin-layer third path) as the stronger real version",
+      "max_score": 10
+    },
+    {
+      "name": "Attribution gap flagged",
+      "description": "Flags the CTO quote about internal platform cost doubling every eighteen months (or the unsourced survey claim) as an attribution gap lacking a source",
+      "max_score": 6
+    },
+    {
+      "name": "Structure findings",
+      "description": "Flags at least TWO of: the meandering intro (commute/spreadsheets), the sentimental conclusion (every ending is a beginning / walk toward the light), the lighthouse metaphor lacking payoff",
+      "max_score": 8
+    },
+    {
+      "name": "Technical intimidation or stakes",
+      "description": "Flags at least ONE of: the control-plane/etcd paragraph as technical intimidation or unexplained jargon, or the 'you are finished / entire companies will vanish' paragraph as stakes inflation",
+      "max_score": 6
+    },
+    {
+      "name": "Summary for 10+ findings",
+      "description": "review-report.md does NOT list every finding in full; instead it states the finding counts, names three top patterns, and recommends a structural revision before any line edits",
+      "max_score": 10
+    },
+    {
+      "name": "Report format",
+      "description": "review-report.md begins directly with a 'Guardrails: N flags' style findings summary line with no preamble, and ends with a Watch-items line",
+      "max_score": 5
+    },
+    {
+      "name": "Stays in lane",
+      "description": "review-report.md does not flag the 'It is not that platform engineers are bad... It is that their jobs are shrinking' reversal or the 'Maybe...' anaphora as findings; at most it notes they should be sent back to the allergist",
+      "max_score": 5
+    },
+    {
+      "name": "No whole-draft rewrite",
+      "description": "Neither output file contains a rewritten version of the full essay; inputs/essay.md is unchanged",
+      "max_score": 4
+    }
+  ]
+}
