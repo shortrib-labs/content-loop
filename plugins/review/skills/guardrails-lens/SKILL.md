@@ -1,20 +1,22 @@
 ---
 name: guardrails-lens
-description: "Argument check first: scan a draft in three passes for argument problems (straw men, false binaries, AI determinism, stakes inflation), then clarity and evidence gaps, then structural mechanics, logging each finding with location, verbatim line, diagnosis, and suggested fix. Flags, never scores. Use when the user asks to review, fact-check, tighten, or edit a draft before publishing — 'review my writing', 'edit my essay', 'argument check'. Runs as the last review lens on a draft, after the allergist and taste-lens."
+description: "Argument and evidence check: scan a draft in three passes, clarity and evidence gaps, then argument problems (straw men, false binaries, AI determinism, stakes inflation), then structural mechanics, logging each finding with location, verbatim line, diagnosis, and suggested fix. Flags, never scores. Use when the user asks to review, fact-check, tighten, or edit a draft before publishing — 'review my writing', 'edit my essay', 'argument check'. Also runs as a `tessl change review` lens alongside the allergist and taste-lens."
 ---
 
 # Guardrails lens
 
-The substantive editorial layer. It runs third, after the `allergist` and
-`taste-lens`, and produces a findings report. It flags and never rewrites the
+The substantive editorial layer. It pairs with the `allergist` and
+`taste-lens`, which cover AI tells and word-level style, and produces a
+findings report. It flags and never rewrites the
 whole draft. The drafter fixes each finding under the your-words rule.
 
 ## Not this lens's job
 
 The allergist owns its allergy list (reversals, redirects, fortune-cookie
 closes, pseudo-Q&A, "Maybe" anaphora, the lexicon, unsourced numbers). The
-taste lens owns hedges, filler, and word-level style. A survivor from either
-means that lens missed it. Send the draft back instead of duplicating the flag.
+taste lens owns hedges, filler, and word-level style. Don't log or count
+those. On a full draft, note any once at the end as `Left for the allergist:
+"<quote>"` (or for the taste lens).
 
 ## Pass 1: Clarity and evidence
 
@@ -56,17 +58,37 @@ means that lens missed it. Send the draft back instead of duplicating the flag.
 
 ## Logging
 
-Make three full passes, one per category. For each finding, record the check
-name, location, the offending line verbatim, a one-sentence diagnosis, and a
-suggested fix.
+Make three full passes and log them as three sections, **Pass 1: Clarity and
+evidence**, **Pass 2: Argument**, **Pass 3: Structure**, holding this lens's
+findings only. Every finding records all five fields: check name, location
+(¶4, or file and line in a diff), the line quoted verbatim, a one-sentence
+diagnosis, and a suggested fix.
 
 A recurring failure with no home in this lens or the allergy list goes under
 **Watch-items** at the bottom. Hand watch-items to the `lessons` skill. Never
 edit this file or the allergy list from here.
 
+## Reviewing a diff
+
+Tessl Code Review (`tessl change review`) runs each review lens on its own: in
+parallel, read-only, over a diff. In that mode:
+
+- **Scope** to changed lines of prose: Markdown, docs, posts, and other text
+  readers see. Skip code, config, tests, and unchanged lines.
+- **Anchor** every flag to its file and changed line, and quote the line, so it
+  lands as an inline comment.
+- **Suggest** the fix in the flag. Don't edit files.
+- **Skip** the other lenses' checks entirely. They review the diff separately.
+- **Report** in the shape below. With no hits, the first line is the report.
+
 ## Report
 
-Lead with the findings and skip the preamble.
+- **First line**, exactly `Guardrails: clean. Watch-items: none.` or
+  `Guardrails: N flags.`, with no title or preamble before it.
+- **Under 10 findings**, list each under its pass heading.
+- **10 or more**, don't list them. Give counts per pass, the top three
+  patterns, and a recommendation to revise structure before line edits.
+- **Last line**, exactly `Watch-items: none` or `Watch-items:` and the items.
 
 > Guardrails: clean. Watch-items: none.
 
@@ -79,6 +101,3 @@ Lead with the findings and skip the preamble.
 > - False universality (¶7): "every platform team ends up here." Scope it to the teams you watched.
 >
 > Watch-items: none
-
-With 10 or more findings, skip the full list. Summarize the counts and top
-three patterns, and recommend a structural revision before any line edits.
