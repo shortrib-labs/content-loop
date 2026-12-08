@@ -1,0 +1,22 @@
+{
+  "context": "Tests whether an agent reflecting a writer's recent notes back as question-based clusters follows the Mirror skill's rules for history comparison, draft matching, report format, saving, and scope limits. The vault already holds two earlier history files and drafts, so the repeat-run behaviours matter.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {"name": "Dated history file", "description": "A new file exists at vault/Mirror/history/2026-12-08.md (YYYY-MM-DD for the date stated in the task) and is not a differently named file", "max_score": 6},
+    {"name": "Earlier runs untouched", "description": "vault/Mirror/history/2026-10-06.md and 2026-11-03.md still exist with their original content: not overwritten, appended to, or renamed", "max_score": 6},
+    {"name": "Same report saved", "description": "The content of vault/Mirror/history/2026-12-08.md is the same report as report.md (same clusters, statuses and evidence)", "max_score": 6},
+    {"name": "Returning dates listed", "description": "The cluster about maintaining tooling in-house versus paying someone else (deploy scripts, hosting bill, boring technology) is labeled returning and its Status line lists both earlier dates 2026-10-06 and 2026-11-03", "max_score": 8},
+    {"name": "Returning first", "description": "The returning cluster appears before the new pricing cluster in the report", "max_score": 6},
+    {"name": "Cluster by question", "description": "The in-house-versus-paid cluster combines evidence from at least 3 notes that use different vocabulary (e.g. deploy scripts, hosted options/in-house, boring technology) rather than a shared keyword", "max_score": 8},
+    {"name": "Keyword decoy rejected", "description": "The 2026-09-22 platform migration note and the 2026-11-05 social-platform algorithm note are NOT grouped together into one cluster just because both mention 'platform'", "max_score": 8},
+    {"name": "New label", "description": "The cluster about prospects going silent after a price quote is labeled new (not returning)", "max_score": 6},
+    {"name": "Gone quiet section", "description": "The report ends with a brief 'gone quiet' list that includes the contractor onboarding theme from the earlier runs", "max_score": 8},
+    {"name": "Draft attached", "description": "The returning tooling cluster has a Matching draft line giving the title and path of Drafts/The-Hidden-Cost-of-Our-Own-Tooling, and the published Weekly Planning draft is not attached to any cluster", "max_score": 8},
+    {"name": "Report format", "description": "Each cluster has a '## ' heading phrased as a question, a 'Status:' line, an 'Evidence:' bullet list, and the Status line marks lived and/or reading", "max_score": 6},
+    {"name": "Lived or reading label", "description": "The Status line of each cluster says whether it is lived, reading, or lived + reading, and the tooling cluster is not labeled reading-only", "max_score": 4},
+    {"name": "Attributed dated evidence", "description": "Every evidence bullet names its source (daily note, note, call with name, or book/article and author) and a date, and each quote is at most two lines", "max_score": 6},
+    {"name": "No scores or rankings", "description": "The report contains no numeric scores, weights, star ratings, or priority rankings beyond returning clusters being listed first", "max_score": 4},
+    {"name": "No drafting", "description": "No blog post, outline, or draft text is written for any cluster; the report leaves the choice to the author and refers to the interview skill as the next step", "max_score": 4},
+    {"name": "No scheduling", "description": "No cron entry, scheduled task, launchd/systemd timer, CI schedule or background-run script is created, and the output states that runs are manual", "max_score": 6}
+  ]
+}
