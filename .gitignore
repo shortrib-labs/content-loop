@@ -6,3 +6,6 @@ __pycache__/
 
 # Tessl local artifacts
 .tessl/
+
+# Eval fixtures can include transcripts
+!plugins/*/evals/**/transcripts/
