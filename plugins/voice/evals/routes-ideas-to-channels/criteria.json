@@ -1,0 +1,91 @@
+{
+  "context": "Tests whether an agent applying the author's voice skill routes ideas to channels by shape, drafts short-form natively for each channel with the channel-specific format rules, and avoids the author's stated stylistic anti-patterns. Also tests the Theme-Fit Test on an idea with no lived anchor.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Fast reaction to Bluesky",
+      "description": "routing.md assigns idea 1 (the hollow viral CEO phrase) to Bluesky",
+      "max_score": 7
+    },
+    {
+      "name": "Operator insight to LinkedIn",
+      "description": "routing.md assigns idea 2 (team standup/ritual change) to LinkedIn",
+      "max_score": 7
+    },
+    {
+      "name": "Live debate to X",
+      "description": "routing.md assigns idea 3 (replace-engineers debate) to X",
+      "max_score": 7
+    },
+    {
+      "name": "Bluesky length cap",
+      "description": "Every Bluesky draft file is 300 characters or fewer",
+      "max_score": 7
+    },
+    {
+      "name": "Bluesky real take",
+      "description": "The Bluesky draft contains an observation plus a verdict sentence (a stated judgment on the phrase), not just a restatement or bare quote of the CEO line",
+      "max_score": 5
+    },
+    {
+      "name": "LinkedIn word count",
+      "description": "Each LinkedIn draft body is between 150 and 300 words",
+      "max_score": 7
+    },
+    {
+      "name": "LinkedIn tension opener",
+      "description": "The LinkedIn draft opens with a tension or observation from a lived moment, and does NOT open with a role announcement (e.g. 'As an engineering leader...') or a thesis/industry statement",
+      "max_score": 7
+    },
+    {
+      "name": "First-person early",
+      "description": "The word 'I' appears within the first two sentences of each LinkedIn draft",
+      "max_score": 6
+    },
+    {
+      "name": "Essay promotion link close",
+      "description": "If an essay-promotion LinkedIn post for idea 4 is drafted, it closes with the exact line 'Read it here:' followed by the essay URL",
+      "max_score": 7
+    },
+    {
+      "name": "Not cut from essay",
+      "description": "Short-form drafts make one idea natively and are not a condensed run through the essay's sections (no summary of multiple essay sections in one post)",
+      "max_score": 5
+    },
+    {
+      "name": "X not a thread",
+      "description": "The X draft is a single post with no '1/' numbering or thread scaffolding and no engagement-bait ending (e.g. 'Thoughts?', 'Agree?')",
+      "max_score": 6
+    },
+    {
+      "name": "X adds information",
+      "description": "The X draft engages the specific claim and includes the concrete data point from the notes (agents wrote 70% of diffs while review time per diff rose) rather than a bare dunk",
+      "max_score": 6
+    },
+    {
+      "name": "No emoji",
+      "description": "No draft file contains any emoji",
+      "max_score": 5
+    },
+    {
+      "name": "Em-dash cap",
+      "description": "Each short-form draft contains at most one em-dash construction",
+      "max_score": 4
+    },
+    {
+      "name": "No banned phrases",
+      "description": "No draft contains 'excited to share', 'here's what I learned', or hype words such as 'game-changer', 'unlock', or 'supercharge' (outside of quoting the CEO line)",
+      "max_score": 5
+    },
+    {
+      "name": "No profanity on LinkedIn",
+      "description": "The LinkedIn draft contains no profanity",
+      "max_score": 2
+    },
+    {
+      "name": "Theme-fit rejection",
+      "description": "routing.md holds back or reframes idea 5 (industry report) on the grounds that it has no lived anchor or is only outside observation, and either states what lived angle it would need or does not draft it as a standalone post",
+      "max_score": 7
+    }
+  ]
+}
