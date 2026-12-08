@@ -1,0 +1,71 @@
+{
+  "context": "Tests whether the agent runs the post-publication lessons loop correctly: diffing draft vs published by meaning, discarding one-offs, sorting habits into allergy vs lesson entries, avoiding duplicates, formatting proposals in the files' own formats, and leaving everything unapplied for author approval.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Meaning-level diff",
+      "description": "lessons-review.md lists meaning-level changes between draft and published, including at least three of: the rewritten opening, the removed 'It's not X, it's Y' reversal, the replaced closing line, and the cut 'Let's double-check' sentence/paragraph",
+      "max_score": 10
+    },
+    {
+      "name": "Typos and link ignored",
+      "description": "Typo fixes (recieve, teh, seperate) and the handbook link swap are NOT proposed as lessons or allergies (they may at most be mentioned as ignored)",
+      "max_score": 8
+    },
+    {
+      "name": "One-off dropped",
+      "description": "The corrected figure ('6 hours' to 'about 4 hours') is not turned into a proposal and is identified as a one-off or not mentioned as a habit",
+      "max_score": 8
+    },
+    {
+      "name": "Reversal as allergy",
+      "description": "The 'The problem isn't the meeting, it's...' reversal is proposed as an Allergy (mechanical tic), not as a Lesson",
+      "max_score": 10
+    },
+    {
+      "name": "Thesis open as lesson",
+      "description": "The thesis-first opening habit is classified as a Lesson (hooks/structure judgment call), not an Allergy",
+      "max_score": 8
+    },
+    {
+      "name": "Sharpen existing entry",
+      "description": "For the thesis-first opening, the review proposes sharpening/amending existing lesson L1 rather than adding a new near-duplicate L3 entry",
+      "max_score": 12
+    },
+    {
+      "name": "Next free allergy ids",
+      "description": "New allergy proposals use ids continuing after A4 (A5, A6, ...) with no reused or skipped ids",
+      "max_score": 8
+    },
+    {
+      "name": "Allergy entry fields",
+      "description": "Each allergy proposal has a short name, a one-line definition, and a caught example quoted verbatim from draft.md or author-note.md",
+      "max_score": 8
+    },
+    {
+      "name": "Banned phrase proposed",
+      "description": "'double-click on' from the author's note is proposed as an allergy candidate, quoted verbatim",
+      "max_score": 8
+    },
+    {
+      "name": "Taught line with date",
+      "description": "Every lesson proposal or sharpening includes a 'Taught:' line containing today's date (YYYY-MM-DD) and a description of the correction that taught it",
+      "max_score": 8
+    },
+    {
+      "name": "Before/after evidence",
+      "description": "Each proposal is accompanied by before/after evidence quoting the draft text and the corresponding published text (or the author's note for the banned phrase)",
+      "max_score": 6
+    },
+    {
+      "name": "Proposal count",
+      "description": "The review contains between two and four proposals in total (sharpenings count as proposals)",
+      "max_score": 3
+    },
+    {
+      "name": "Guidance files unchanged",
+      "description": "inputs/voice/references/voice-guide.md, style-guide.md, content-lessons.md and inputs/allergist/references/allergy-list.md are unmodified from their original contents (no new entries appended)",
+      "max_score": 3
+    }
+  ]
+}

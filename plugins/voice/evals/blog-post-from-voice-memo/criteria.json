@@ -1,0 +1,86 @@
+{
+  "context": "Tests whether the agent drafts a blog essay from a rambling voice-to-text transcript in the author's voice conventions: lived-moment opening, pure-paragraph formatting, title and tag style, owned-numbers-only, transcript cleanup, and a second-person close.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Lived-moment opening",
+      "description": "Within the first two sentences of the body, the piece is inside a specific lived moment (e.g. reviewing the PR) and uses first person 'I'; it does not open on a thesis or industry statement",
+      "max_score": 7
+    },
+    {
+      "name": "No hook throat-clearing",
+      "description": "Opening has no 'In this post', no scene-setting about the industry/AI, and no clickbait construction",
+      "max_score": 6
+    },
+    {
+      "name": "Title style",
+      "description": "Title is Title Case, a declarative claim/full sentence, and contains no colon, is not a question, and is not a numbered listicle or gerund explainer",
+      "max_score": 7
+    },
+    {
+      "name": "Pure paragraph body",
+      "description": "Body contains no markdown headers, bullet/numbered lists, bold text, or code blocks (title and tags line excepted)",
+      "max_score": 7
+    },
+    {
+      "name": "Length range",
+      "description": "Body is roughly 900-1,400 words",
+      "max_score": 6
+    },
+    {
+      "name": "Tags at foot",
+      "description": "Ends with lowercase, hyphenated topic tags at the foot, and at least one is from: leadership, ai, agents, builders, org-design, context-engineering",
+      "max_score": 7
+    },
+    {
+      "name": "Disfluency dropped",
+      "description": "Body contains none of: 'um', 'uh', a 'right?' tag question, stacked 'sort of/kind of', 'Yeah.' or 'Sure.' as an opener",
+      "max_score": 7
+    },
+    {
+      "name": "ASR noise corrected",
+      "description": "Uses 'GUI', 'tarball', 'semver' and 'ingress' correctly and contains none of 'the guy' (for GUI), 'sember', 'andres', or 'table' used to mean tarball",
+      "max_score": 7
+    },
+    {
+      "name": "Unowned statistic excluded",
+      "description": "Does NOT assert the '80% of bugs caught in review' figure as fact (absent, or explicitly flagged as something the author has never verified)",
+      "max_score": 7
+    },
+    {
+      "name": "Owned number approximate",
+      "description": "If the review-time figure appears, it is stated as an approximation (e.g. 'about 40%' or 'roughly forty percent') and no other invented statistics appear",
+      "max_score": 6
+    },
+    {
+      "name": "Self-implication first",
+      "description": "The author's own specific confession (approving the PR without catching the tarball naming/semver error) appears before any criticism of reviewers or the industry generally",
+      "max_score": 7
+    },
+    {
+      "name": "Metaphor break named",
+      "description": "Uses a single controlling metaphor (e.g. inspector vs. architect) and explicitly says where the metaphor breaks or does not fully hold",
+      "max_score": 6
+    },
+    {
+      "name": "Concede then advance",
+      "description": "States the objection that an agent can't be trusted to verify its own work at specifics-level strength before pivoting to the author's answer",
+      "max_score": 6
+    },
+    {
+      "name": "Second-person close",
+      "description": "Final paragraph turns to 'you' with an imperative or handoff (e.g. go look at your last approvals)",
+      "max_score": 6
+    },
+    {
+      "name": "At most one self-link",
+      "description": "Contains at most one hyperlink to a prior essay from the transcript list, woven into a sentence rather than a list or footer",
+      "max_score": 4
+    },
+    {
+      "name": "No emoji or hype words",
+      "description": "Contains no emoji and none of: game-changer, unlock, supercharge, 'here's what I learned'",
+      "max_score": 4
+    }
+  ]
+}

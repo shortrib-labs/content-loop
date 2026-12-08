@@ -1,0 +1,29 @@
+[voice memo, transcribed automatically, recorded in the car after a Tuesday review]
+
+Yeah. So, um, I want to talk about this thing that happened this week, because it's been sort of rattling around in my head. So I was reviewing a pull request from one of our agents, right, and it was a pretty big one. Like, uh, it rewired how we package our releases. And I sat down, I opened the diff, and I did what I've done for twenty years, which is I started reading it line by line. And, um, about forty minutes in I realized I had no idea what I was looking for. I was, I was just reading. Kind of scrolling and nodding.
+
+And I think that's the thing. Right? I was reviewing it like it was written by a person who was going to be sitting next to me. Like Priya used to do, when we worked together at the old shop. Priya would write something and then she'd walk me through it and I'd catch the one thing she'd missed because she'd tell me what she was worried about. The agent doesn't tell me what it's worried about. It just hands me four hundred lines and says done.
+
+So, okay, here's the embarrassing part. I did that for most of a day. I read the whole diff. And I approved it. And the next morning the build was broken because the agent had changed how the table got named and nobody, well, I didn't catch it. Sorry, I mean the table, the tarball, the release tarball. It changed the naming and I'd skimmed right over it. And the other part is it had bumped something in the sember logic, the semver logic, so that a patch release would've gone out as a minor. I read that line. I literally read it. And I didn't see it.
+
+Um, and I've been, I've been kind of a snob about this, honestly. Like I've said in meetings that people who rubber-stamp reviews are, you know, not taking the job seriously. And then I go and do exactly that. So. I'm not going to point fingers at anybody else on this, because it was me.
+
+Here's what I think now. The whole idea of code review, the pull request, the line-by-line diff, that was built because a human wrote the code and another human needed to check it, and humans are slow and they, they make a certain kind of mistake. Sort of the typos and the off-by-one stuff. That's a workaround, right? The diff is a workaround for the fact that we couldn't see what the code did without reading it. We couldn't just run it against what we cared about. And that constraint is, it's kind of going away. Because now I can ask the agent to prove it. I can say, show me the release it would have produced. Show me the versions. Show me the, uh, the ingress config it would've generated. Andres, no, ingress, the ingress rules. And it can do that in a minute.
+
+And people always say, well, you can't trust an agent to prove its own work. And, okay, that's fair, that's, that's a real thing. If the agent writes the test and the agent writes the code and the agent says the test passes, you've got one brain checking itself. I get that. I've seen it. An agent will write a test that passes by construction. So the objection is strong. But the answer isn't to go back to reading diffs, it's to write the checks myself, the ones I actually care about, before the agent starts.
+
+There's this thing I think about, which is like, it's like being a building inspector versus being an architect. The inspector walks every room with a clipboard. The architect decides up front what the building has to do, you know, it has to hold this much weight, the exits have to be here. I was trying to be an inspector of a building that gets rebuilt every night. That's, I mean that's not a metaphor that goes all the way, because an inspector can still catch things an architect's spec can't. But it's sort of the shift.
+
+I did measure one thing. My review time. When I tracked it, about forty percent of my week was going to reading diffs, and I'd say most of that, honestly, I'm guessing here, I haven't measured this part, most of that wasn't catching anything. Everyone says it's like eighty percent of bugs get caught in review, but, I mean, I don't know where that comes from. I've never seen it. I wouldn't put it in anything.
+
+Anyway. The GUI, sorry, the guy. The, um, the dashboard. The dashboard we built for release health, the one Marcus built, that's what I'm using now instead. I look at what the release would do, not what the code says. Marcus deserves the credit for that, honestly, he pushed on this months ago and I didn't listen.
+
+I wrote about something close to this earlier. The post about how I stopped writing specs for people and started writing them for agents. That's the same thread really. Same idea that the artifact we used to produce was a workaround.
+
+So yeah. I don't know. I think what I want people to take from this, other people who run teams, is go look at your last three approvals. Honestly. Go look and ask yourself whether you'd have caught it. Because I wouldn't have. Right? Yeah. Okay. That's it.
+
+---
+My previous posts (for reference):
+- "I Stopped Writing Specs for People" - https://example-author.dev/writing/i-stopped-writing-specs-for-people
+- "Org Charts Are a Compression Format" - https://example-author.dev/writing/org-charts-are-a-compression-format
+- "What My First Team Taught Me About Hiring" - https://example-author.dev/writing/what-my-first-team-taught-me
