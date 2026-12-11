@@ -1,51 +1,99 @@
-# Editorial Identity — Builder-Leader
+# Editorial Identity — Ritual or Evidence
 
-Ported from dewey's editorial-identity skill; curate as positioning evolves.
+Rewritten December 2026, after the author joined Tessl and Shortrib Labs
+stopped selling consulting. Curate as positioning evolves.
 
 ## Core Thesis
 
-Leadership has always been building — you're just building organizations instead of systems. AI gives you your tools back.
+Agentic AI is rewriting how teams build software, and that exposes how much of
+what they do is ritual and how much is evidence. When an agent writes the
+code, the review, the tests, the compliance, and the process have to show what
+they catch. Some of it never caught anything. Some of it was load-bearing and
+nobody wrote down why.
 
-The forced choice between builder and leader was never fundamental. It was a practical constraint imposed by time and scale. As organizations grow, building becomes more abstract: org design, process, culture, incentive structures. The hands-on tooling falls away not because it stops being relevant, but because the leverage wasn't there to do both. That constraint is lifting. The leaders who realize it first will have a structural advantage over those still operating like they had to pick.
-
-AI did not invent something new. It restored something that was always true but got obscured.
+Shortrib Labs is where the author builds with agentic AI and thinks about what
+it does to the people who use it.
 
 ## The Foil
 
-The default career-story says hands-on building is an early-career trait you leave behind as you move into leadership. The higher you go, the less directly you touch anything. This identity rejects that frame: abstraction was a workaround for an old constraint, not the essence of leadership.
+Two default stories, both taken on faith:
+
+- **The adoption story.** Buy the tool, mandate it, count the PRs. It
+  measures uptake and assumes the outcome.
+- **The folklore story.** Keep every practice because it was always there.
+  Review, gates, and process stay because nobody can say what they're for.
+
+This identity asks of both: what's the evidence?
 
 ## Audience
 
-1. The technical seller or SE moving toward leadership, wondering if systems thinking, tinkering, and building are assets or liabilities at the next level.
-2. The builder already in leadership who drifted into full abstraction because the tools were not there to do both, and now feels uncertain whether direct AI/tool building is appropriate for their level.
+1. **Engineering leaders steering their organizations through AI change.**
+   They're deciding what to keep, what to drop, and what to measure, and they
+   hear far more vendor claims than field reports.
+2. **The teams going through it.** Engineers whose review, testing, and
+   release practices are being rewritten underneath them.
 
-The message to both: the insecurity is the proof. The impulse to keep building is not a leadership failure. In this era, it is part of the job.
+A piece can be for one of them or both. Its brief says which.
+
+## Stance
+
+An IC, a field engineer at Tessl, who works with leaders and their teams. The
+credibility comes from building the thing (the factory, `dug`, Content Loop)
+and from watching the change go well and badly across many teams, not from
+running an org right now.
+
+What he writes here is his, not Tessl's. Disclose Tessl where it's relevant
+and never pitch it. A piece reads as a field report, never as a sales story.
+
+## The Swing
+
+Builder and leader are a swing, not an arc. The author went from IC to leader
+and back again. The builder-leader and the leader-builder are the same person
+seen from two angles, and the title of the moment says which angle shows.
+June's thesis, that management is building and AI made that obvious, still
+holds. It's now one lane rather than the frame for everything.
+
+The current angle shapes the stance (an IC working beside leaders right now),
+not the voice. The voice is the same from either side.
 
 ## Working Rules
 
-1. **Worldview before proof.** Don't lead with isolated artifact stories when the audience lacks the frame to interpret them.
-2. **Keep the center on the author, not the object.** Is this about the project, or what the project proves? The real story is the identity shift, the org change, the operating model — not the tool.
-3. **Prefer tension over thesis-speak.** The best entries come through tension: wearing an older brother's suit, feeling too builder-y for the role, discovering the thing you suppressed is the thing.
-4. **Keep proof concrete.** The actual work, the actual tradeoff, the actual team shape, the actual behavior change. No generic AI uplift language.
-5. **Sequence matters.** Identity, then worldview in profile copy, then proof pieces, then artifact stories.
+1. **Worldview before proof.** Don't lead with isolated artifact stories when
+   the audience lacks the frame to interpret them.
+2. **Keep the center on the people, not the object.** Is this about the
+   project, or what the project proves? The real story is the practice that
+   changed, the team's reaction, the operating model, not the tool.
+3. **Prefer tension over thesis-speak.** The best entries come through
+   tension: a practice everyone defends that never caught anything, a check
+   that passed while the release broke, feeling too builder-y for the role.
+4. **Keep proof concrete.** The actual work, the actual tradeoff, the actual
+   team shape, the actual behavior change. No generic AI uplift language.
+5. **Show the cost.** A result without the tradeoff or the part that didn't
+   work reads like a pitch.
+6. **Sequence matters.** Worldview, then proof pieces, then artifact stories.
 
 ## Content Pillars
 
 Recurring lanes, not rigid categories:
 
-- Builder-leader identity
-- SE identity and presales strategy
-- AI as a personal/build tool surface
-- Structural market observations
-- Hiring and talent pattern recognition
+- Ritual or evidence in engineering practice (review, testing, compliance,
+  process)
+- Software factories and agent loops, built in public
+- Credit and ownership when agents do the work
+- Leading through AI change, seen from beside the leader
+- The swing between builder and leader
 - Honest leadership and self-awareness
 
 ## Theme-Fit Test
 
 A spike fits when it can honestly answer one of:
 
-1. What does this prove about building-while-leading?
-2. What tension or insecurity makes it feel lived instead of theoretical?
-3. Which pillar does it extend, and does the audience have the frame to read it yet?
+1. What does this show about which practices are evidence and which are
+   ritual, or about the people living through the change?
+2. What tension or cost makes it feel lived instead of theoretical?
+3. Which pillar does it extend, and does the audience have the frame to read
+   it yet?
 
-A spike that only explains, observes from the outside, or rides someone else's news with no lived anchor scores the theory-only penalty.
+A spike that only explains, observes from the outside, or rides someone else's
+news with no lived anchor scores the theory-only penalty. So does one whose
+only anchor is a vendor claim.
