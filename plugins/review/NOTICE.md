@@ -1,6 +1,7 @@
 # Third-party notices
 
-The `guardrails-lens` skill is adapted from the `guardrails` skill in
+The `guardrails-lens` and `dev-edit-lens` skills are adapted from the
+`guardrails` and `dev-edit` skills in
 [draft-review-kit](https://github.com/EveryInc/draft-review-kit) by Katie
 Parrott, used under the MIT License below. The rest of this plugin is
 covered by the repository's own MIT License.

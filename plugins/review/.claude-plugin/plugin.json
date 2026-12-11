@@ -1,6 +1,6 @@
 {
   "name": "review",
-  "description": "Review lenses that flag without scoring: allergist, taste, and guardrails.",
+  "description": "Review lenses that flag without scoring: dev edit, allergist, taste, and guardrails.",
   "author": {
     "name": "Chuck D'Antonio",
     "url": "https://github.com/crdant"
