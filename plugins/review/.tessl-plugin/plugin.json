@@ -1,7 +1,7 @@
 {
   "name": "shortrib-labs/review",
   "version": "0.0.0",
-  "description": "Review lenses that flag without scoring: allergist, taste, and guardrails.",
+  "description": "Review lenses that flag without scoring: dev edit, allergist, taste, and guardrails.",
   "private": true,
   "author": {
     "name": "Chuck D'Antonio",

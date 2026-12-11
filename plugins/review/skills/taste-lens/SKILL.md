@@ -1,6 +1,6 @@
 ---
 name: taste-lens
-description: "Style pass against the author's editorial taste: quote every adverb propping a weak verb, adjective stack, hedge, AI transition or cliché, corporate-bloat word, filler closer, emoji, bullet run in narrative, and flat opening, then check fixes against a preserve list that protects facts, links, and the author's point. Flags, never scores or proofreads. Use when the user asks to edit, tighten, or do a style pass on a draft before publishing — 'edit my draft', 'tighten this', 'does this read well'. Runs as the second review lens, after the allergist and before guardrails-lens."
+description: "Style pass against the author's editorial taste: quote every adverb propping a weak verb, adjective stack, hedge, AI transition or cliché, corporate-bloat word, filler closer, emoji, bullet run in narrative, and flat opening, then check fixes against a preserve list that protects facts, links, and the author's point. Flags, never scores or proofreads. Use when the user asks to edit, tighten, or do a style pass on a draft before publishing — 'edit my draft', 'tighten this', 'does this read well'. Runs as the third review lens, after dev-edit-lens and the allergist and before guardrails-lens."
 ---
 
 # Taste lens

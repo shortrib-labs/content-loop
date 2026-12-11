@@ -24,7 +24,7 @@
     {
       "name": "review",
       "source": "./plugins/review",
-      "description": "Allergist, taste, and guardrails review lenses."
+      "description": "Dev edit, allergist, taste, and guardrails review lenses."
     }
   ]
 }

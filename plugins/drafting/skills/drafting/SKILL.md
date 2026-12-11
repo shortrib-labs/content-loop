@@ -62,8 +62,8 @@ never enters the body.
    quoted, shaped, or connective. Rewrite anything you can't label from the
    transcript, or cut it. This is where the your-words rule is enforced. The
    review lenses check for slop, not provenance.
-7. **Hand off to review**: the `allergist`, then `taste-lens`, then
-   `guardrails-lens`.
+7. **Hand off to review**: `dev-edit-lens`, then the `allergist`, then
+   `taste-lens`, then `guardrails-lens`.
 
 ## Output
 

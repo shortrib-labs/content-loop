@@ -1,6 +1,6 @@
 ---
 name: allergist
-description: Scan a draft for every symptom in the author's allergy list (AI-tell constructions, lexicon, fake-specific numbers, em-dash density), quote each hit, and rewrite only the flagged passages until a full re-scan is clean. Flags, never scores. Use on any draft before it goes out, as the first review lens, or when the author asks whether something "sounds like AI."
+description: Scan a draft for every symptom in the author's allergy list (AI-tell constructions, lexicon, fake-specific numbers, em-dash density), quote each hit, and rewrite only the flagged passages until a full re-scan is clean. Flags, never scores. Use on any draft before it goes out, as the first sentence-level lens after `dev-edit-lens`, or when the author asks whether something "sounds like AI."
 ---
 
 # Allergist

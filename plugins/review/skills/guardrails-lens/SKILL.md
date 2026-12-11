@@ -1,12 +1,12 @@
 ---
 name: guardrails-lens
-description: "Argument check first: scan a draft in three passes for argument problems (straw men, false binaries, AI determinism, stakes inflation), then clarity and evidence gaps, then structural mechanics, logging each finding with location, verbatim line, diagnosis, and suggested fix. Flags, never scores. Use when the user asks to review, fact-check, tighten, or edit a draft before publishing — 'review my writing', 'edit my essay', 'argument check'. Runs as the last review lens on a draft, after the allergist and taste-lens."
+description: "Argument check first: scan a draft in three passes for argument problems (straw men, false binaries, AI determinism, stakes inflation), then clarity and evidence gaps, then structural mechanics, logging each finding with location, verbatim line, diagnosis, and suggested fix. Flags, never scores. Use when the user asks to review, fact-check, tighten, or edit a draft before publishing — 'review my writing', 'edit my essay', 'argument check'. Runs as the last review lens on a draft, after dev-edit-lens, the allergist, and taste-lens."
 ---
 
 # Guardrails lens
 
-The substantive editorial layer. It runs third, after the `allergist` and
-`taste-lens`, and produces a findings report. It flags and never rewrites the
+The substantive editorial layer. It runs last, after `dev-edit-lens`, the
+`allergist`, and `taste-lens`, and produces a findings report. It flags and never rewrites the
 whole draft. The drafter fixes each finding under the your-words rule.
 
 ## Not this lens's job
@@ -81,4 +81,4 @@ Lead with the findings and skip the preamble.
 > Watch-items: none
 
 With 10 or more findings, skip the full list. Summarize the counts and top
-three patterns, and recommend a structural revision before any line edits.
+three patterns, and send the draft back to `dev-edit-lens` before any line edits.
