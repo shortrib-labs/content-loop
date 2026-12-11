@@ -18,13 +18,19 @@ engines, scoring, Slack mechanics, and auto-publishing are gone.
 
 ## Install
 
+The plugins are published to the [Tessl](https://tessl.io) registry. Install
+all four globally, since the loop isn't tied to one repository:
+
 ```
-/plugin marketplace add shortrib-labs/content-loop
-/plugin install voice@content-loop
-/plugin install mirror@content-loop
-/plugin install drafting@content-loop
-/plugin install review@content-loop
+tessl install -g shortrib-labs/voice shortrib-labs/mirror shortrib-labs/drafting shortrib-labs/review
 ```
+
+Drop `-g` to install into the current project instead. Add `@<version>` to
+pin a release.
+
+The repository is also a Claude Code plugin marketplace
+(`/plugin marketplace add shortrib-labs/content-loop`), which tracks `main`
+rather than published releases.
 
 ## Skill reviews
 
