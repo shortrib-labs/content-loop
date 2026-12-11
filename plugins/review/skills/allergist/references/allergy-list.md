@@ -30,3 +30,7 @@ Entry format: `A<N>. **Short name** — one-line definition, with the caught exa
 ## Mechanics
 
 - A11. **Em-dash density** — more than one em-dash construction per short-form post, or clusters in long-form paragraphs.
+
+## Exemptions
+
+- E1. **The author's own words** — a construction lifted from the author's interview transcript, verbatim or shaped without adding the construction, is not a hit, whatever it matches on this list. Check provenance before flagging, and flag only constructions the drafter introduced. Caught: A1 flagged the hook "I wasn't the human in the loop. I was the loop, and I happened to bring some human insight into it occasionally.", which is the author's own interview answer.
