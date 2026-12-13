@@ -2,7 +2,7 @@
   "name": "shortrib-labs/voice",
   "version": "0.0.0",
   "description": "The author's voice, style, editorial identity, channel profiles, and the hand-run lessons loop that grows them.",
-  "private": true,
+  "private": false,
   "author": {
     "name": "Chuck D'Antonio",
     "url": "https://github.com/crdant"

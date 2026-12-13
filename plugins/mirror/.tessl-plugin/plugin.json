@@ -2,7 +2,7 @@
   "name": "shortrib-labs/mirror",
   "version": "0.0.0",
   "description": "Reflects back the questions the author keeps circling, from daily notes, linked calls, and Readwise.",
-  "private": true,
+  "private": false,
   "author": {
     "name": "Chuck D'Antonio",
     "url": "https://github.com/crdant"
