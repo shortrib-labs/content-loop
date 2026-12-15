@@ -112,19 +112,24 @@ jobs:
           PLUGIN_DIR: ${{ matrix.plugin_dir }}
           HEAD_SHA: ${{ github.event.merge_group.head_sha }}
         run: |
+          # Actions runs this with `bash -e`, which `set -uo pipefail` leaves on,
+          # so each non-fatal exit below is caught with `||`. `tessl eval view`
+          # also exits non-zero on a run with a failed attempt, after writing
+          # the full report; the score check reads what it wrote.
           set -uo pipefail
           OUT="$RUNNER_TEMP/skill-eval"
           mkdir -p "$OUT"
+          STATUS=0
           tessl eval run "$PLUGIN_DIR" --variant-json evals/model-matrix.json \
             --json --yes --wait-timeout 100m \
-            --label "merge queue ${HEAD_SHA:0:12}" > "$OUT/run.json"
-          STATUS=$?
+            --label "merge queue ${HEAD_SHA:0:12}" > "$OUT/run.json" || STATUS=$?
           if [ "$STATUS" -ne 0 ]; then
             echo "::warning::tessl eval run exited $STATUS; the score check decides whether enough attempts scored."
           fi
           jq -r '.[]?.evalRunId // empty' "$OUT/run.json" | while read -r ID; do
             if [[ "$ID" =~ ^[0-9a-f-]+$ ]]; then
-              tessl eval view "$ID" --json > "$OUT/view-$ID.json"
+              tessl eval view "$ID" --json > "$OUT/view-$ID.json" \
+                || echo "::warning::tessl eval view $ID exited $?; scoring what it wrote."
             fi
           done
 
