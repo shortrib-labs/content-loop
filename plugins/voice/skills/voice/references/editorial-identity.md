@@ -79,6 +79,7 @@ Recurring lanes, not rigid categories:
 - Ritual or evidence in engineering practice (review, testing, compliance,
   process)
 - Software factories and agent loops, built in public
+- AI as a personal/build tool surface, and what it does to the person using it
 - Credit and ownership when agents do the work
 - Leading through AI change, seen from beside the leader
 - The swing between builder and leader
