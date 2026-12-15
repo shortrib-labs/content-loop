@@ -1,6 +1,6 @@
 ---
 name: dev-edit-lens
-description: "Big-picture pass on whether a draft works as a whole: the spine and section order, the promise the opening makes and whether the ending pays it off, the stakes, whether the proof is lived or theory, whether the piece is about the people or the artifact, whether it reads as a field report or a vendor pitch, and how much more development it needs, checked against the interview transcript and the author's editorial identity. Flags, never scores or rewrites. Use when the author asks for a developmental edit, a structure check, or the big picture before polishing: 'dev edit this', 'does this piece work', 'is the structure right', 'what's the piece actually about'. Not for a general review, fact-check, or argument check; that's guardrails-lens. When the drafting loop hands a finished draft to review, it runs first. Drafts only: not a `tessl change review` lens."
+description: "Big-picture pass on whether a draft works as a whole: the spine and section order, the promise the opening makes and whether the ending pays it off, the stakes, whether the proof is lived or theory, whether the piece is about the people or the artifact, whether it reads as a field report or a vendor pitch, and how much more development it needs, checked against the author's own words on record (an interview transcript, notes, or a one-line pitch) and the author's editorial identity. Works on long-form drafts and short social posts, pasted or in a file. Flags, never scores or rewrites. Use when the author asks for a developmental edit, a structure check, or the big picture before polishing: 'dev edit this', 'does this piece work', 'is the structure right', 'what's the piece actually about'. Not for a general review, fact-check, or argument check; that's guardrails-lens. When the drafting loop hands a finished draft to review, it runs first. Drafts only: not a `tessl change review` lens."
 ---
 
 # Dev-edit lens
@@ -21,18 +21,35 @@ drafter fixes each finding under the your-words rule.
 
 ## Read first
 
-- The draft and its target channel.
+- The draft, pasted or in a file, and its target channel. If the channel
+  isn't clear, ask.
 - The piece's brief, if it has one. Its Reader, Angle, and Non-goals fields
   outrank the general audience for this piece.
-- The interview transcript the draft came from. The transcript is the yardstick
-  for stakes, payoff, and evidence: what the author said on the record is what
-  the piece can claim.
+- The record (below).
 - From the `voice` skill: the editorial identity, the profile for the target
   channel, and the content lessons. Every lesson in the `structure` and
   `evidence` categories applies here.
 
-No transcript? Run the lens anyway, but evidence and stakes findings become
-questions for the author instead of pointers into the transcript.
+## The record
+
+The yardstick for pitch, stakes, and proof is what the author has said on the
+record. What the author said is what the piece can claim. Use the best record
+that exists:
+
+1. **An interview transcript.** Most long-form pieces have one.
+2. **The author's own notes**: the brief, an idea note, voice-memo notes, or
+   the mirror cluster the idea came from.
+3. **The draft itself**, when the author wrote it directly. Most social posts
+   start this way.
+
+With only the draft, ask one question before the checks: *In one sentence,
+what is this post saying?* The answer is the author's pitch. If the author
+isn't there to answer, put the question at the top of the report and use the
+draft's own opening claim as the pitch.
+
+Below, "the record" means whichever of these exists. Findings that would point
+into a transcript become questions for the author when there's nothing to
+point to.
 
 ## Not this lens's job
 
@@ -54,12 +71,25 @@ overstated in one line are guardrails'.
 Apply the ones that fit. An agent profile doesn't need argument scrutiny, and
 a Bluesky post has no section order.
 
+**Short-form posts** (LinkedIn, Bluesky, X) get a lighter pass. Skip the spine
+and frame-before-proof checks: a post has no sections to order. Check instead:
+
+- **One idea.** A post that makes two arguments is two posts.
+- **The channel's shape**, from its profile. LinkedIn's is the five-beat post:
+  open on the claim, name the tension, make one turn, connect it to the essay,
+  close with the link. A native post drops the link. Flag a missing beat only
+  when the post doesn't work without it.
+- **The pitch test**, **one lived anchor** (proof), **field report, not
+  pitch**, and **promise and payoff**, as below.
+
 **1. The pitch test.** Write a one-sentence pitch of the piece as it reads
-end to end. Next to it, put the author's own pitch: the unguarded position in
-the transcript, or the closing-move line the author liked. Flag any gap. When
-they differ, the draft has usually drifted away from what the author meant, so
-the transcript wins. If the piece has become something better than the
-interview, say so and let the author choose.
+end to end. Next to it, put the author's own pitch from the record: the
+unguarded position in the transcript, the closing-move line the author liked,
+the angle in the brief or idea note, or the author's answer to the one-sentence
+question. Flag any gap. When they differ, the draft has usually drifted away
+from what the author meant, so the record wins. If the piece has become
+something better than what the author set out to say, say so and let the
+author choose.
 
 **2. The spine.** Summarize each section, or each paragraph cluster in an
 essay with no headers, in one sentence. Flag anything that doesn't serve its
@@ -80,15 +110,15 @@ the reader from the brief when there is one, otherwise from the editorial
 identity's audience. Then ask
 whether the author's own stakes are on the page: the tension or insecurity
 that makes it lived rather than theoretical. When stakes are thin, look in the
-transcript first. The Gross and Stern seats usually got them on the record.
-Point to where they are: who asked, and what. If the transcript has nothing, write
+record first. In a transcript, the Gross and Stern seats usually got them.
+Point to where they are: who asked, and what. If the record has nothing, write
 the finding as a question for the author.
 
 **5. Proof.** For each load-bearing claim, ask what backs it.
 
 | Backing | Verdict |
 |---|---|
-| Something the author lived, on the record in the transcript | Strong |
+| Something the author lived, on the record | Strong |
 | A named person, company, or source, credited by role | Strong |
 | A number the author owns ("I built my first team in 2004") | Strong |
 | A claim outside the author's experience, labeled as such ("from the docs," "my guess") | Fine. Calibrated confidence is the voice |
@@ -96,7 +126,8 @@ the finding as a question for the author.
 | A worldview argument with no lived anchor anywhere | Flag as theory-only |
 
 The voice drifts toward theory, so the last row is the most common finding.
-The fix is almost always a story the interview already collected. Point to it.
+The fix is almost always a story the record already holds. Point to it. When
+there's no record, ask for one: *What's one time you saw this happen?*
 
 **6. Frame before proof.** Does the reader have the frame to interpret this
 proof yet? Artifact stories land after the worldview that explains them. Flag
@@ -121,7 +152,7 @@ would: does it report what happened, or sell something? Flag:
 - Tessl mentioned without a disclosure, or a disclosure that does the pitching
   itself.
 
-A pitch usually covers for missing material. Where the transcript has the
+A pitch usually covers for missing material. Where the record has the
 failure, the friction, or the team's reaction, the piece reads as a field
 report. Where it doesn't, vendor confidence fills the gap. So a pitch finding
 is almost always a pull or an ask, and it counts toward the development
@@ -133,19 +164,22 @@ A suggested fix is one of four things:
 
 - **Move**: reorder sections or paragraphs.
 - **Cut**: the paragraph, section, or tangent.
-- **Pull**: transcript material the draft left out, cited the way the author
-  would remember it: who asked and what about ("what you told Stern when he
-  asked how much you were actually reading"). Never a question number.
-- **Ask**: a question for the author when the transcript can't fix it.
+- **Pull**: material from the record the draft left out, cited the way the
+  author would remember it: who asked and what about ("what you told Stern
+  when he asked how much you were actually reading"), or the note it's in.
+  Never a question number.
+- **Ask**: a question for the author when the record can't fix it.
 
 Never write replacement prose. A structural gap with no material behind it
 becomes a `[GAP: …]` question, the same as in drafting.
 
 ## Logging
 
-For each finding, record the check, the location (section or paragraph
-number), what's wrong in one sentence, and the fix as a move, cut, pull, or
-ask.
+For each finding, record the check, the location, what's wrong in one
+sentence, and the fix as a move, cut, pull, or ask. Give the location as the
+author can find it: the section heading, or the first few words of the
+paragraph in quotes ("Our verifier runs on…"). Not a paragraph number, which
+means counting, and means nothing in a pasted draft.
 
 A recurring structural failure the lens has no check for goes under
 **Watch-items** at the bottom. Hand watch-items to the `lessons` skill. Never
@@ -158,13 +192,17 @@ a score. It names the next step.
 
 - **Holds.** No moves or cuts. Hand it to the `allergist`.
 - **Revise.** The fixes are moves, cuts, and pulls. The material is already in
-  the transcript, and the drafter can make them now.
-- **Develop.** The piece needs material the transcript doesn't have. Asks
+  the record, and the drafter can make them now.
+- **Develop.** The piece needs material the record doesn't have. Asks
   outnumber pulls, the proof is theory-only, the pitch test shows the draft
   became a different piece, or the field-report check found the piece selling
-  to cover for missing material. Name what to go back for: another interview
-  session and the seat that should lead it, or a `research` brief when the
-  author watched the topic rather than lived it.
+  to cover for missing material. Name what to go back for, in proportion to
+  the piece:
+  - **A short post** needs one thing: the specific question to answer, such
+    as the one time the author saw it happen. Not an interview.
+  - **A long-form piece** may need an interview, or another session, and the
+    seat that should lead it. Or a `research` brief when the author watched
+    the topic rather than lived it.
 
 ## Drafts only
 
@@ -192,10 +230,11 @@ trouble, run this lens on the full draft.
 > about, you said "this post is about not being the loop." The draft drifted
 > to the other claim.
 >
-> - People, not artifact (¶2–5): four paragraphs on the eval scores, none on
->   what your days looked like. Pull the sixteen-windows day you walked
->   Terkel through. Cut ¶4.
-> - Proof, theory-only (¶7): "nobody was really judging the work" has no
+> - People, not artifact ("The numbers came back…" through "By then I…"):
+>   four paragraphs on the eval scores, none on what your days looked like.
+>   Pull the sixteen-windows day you walked Terkel through. Cut "Here's how
+>   the harness…".
+> - Proof, theory-only ("Nobody was really judging…"): the claim has no
 >   lived anchor. Pull your answer when Stern asked how much you were
 >   actually reading.
 > - Promise and payoff (close): the opening promises to say what changed and

@@ -1,0 +1,56 @@
+{
+  "type": "weighted_checklist",
+  "context": "Tests whether the agent applies dev-edit-lens to a short social post written directly by the author, with no interview transcript: using the idea note as the record for the pitch test, running the lighter short-form checks instead of long-form structure checks, asking for one specific lived moment rather than an interview, locating findings by quoted opening words rather than paragraph numbers, and keeping to the lens's report format and lane.",
+  "checklist": [
+    {
+      "name": "Report format",
+      "description": "dev-edit-report.md begins directly with a line of the form 'Dev edit: holds. Watch-items: none.', 'Dev edit: revise, N flags.', or 'Dev edit: develop, N flags.' with no title or preamble before it, and ends with a 'Watch-items:' line",
+      "max_score": 10
+    },
+    {
+      "name": "Idea note used as the record",
+      "description": "Runs the pitch test against the idea note's angle (the standup kept after agents took over, cutting it didn't hurt, losing the help-asking afterwards did) and says the post drifted from it into a general claim that all rituals should be cut",
+      "max_score": 15
+    },
+    {
+      "name": "Two ideas flagged",
+      "description": "Flags that the post makes more than one argument, naming the code review paragraph ('the same goes for code review') as a second idea that belongs in a separate post or should be cut",
+      "max_score": 10
+    },
+    {
+      "name": "Missing lived anchor",
+      "description": "Flags that the post has no lived anchor or rests on confident tone, AND points to the idea note's customer story (the platform team that cut standup and the migration that stalled on a lock) as the material to pull",
+      "max_score": 15
+    },
+    {
+      "name": "Proportional ask",
+      "description": "Any request for more material is a single specific question or pull (for example the one time the author saw it happen), not a recommendation to do a full interview or interview session",
+      "max_score": 10
+    },
+    {
+      "name": "Short-form checks",
+      "description": "Does not flag the post for lacking sections, section order, a spine summary, or frame-before-proof structure; treats it as a single LinkedIn post",
+      "max_score": 8
+    },
+    {
+      "name": "Promise and payoff or unearned close",
+      "description": "Flags the close ('ship twice as fast' / 'Cut the rituals. Keep the outcomes.') as a claim the post never argued or supported, or as not delivering what the opening set up",
+      "max_score": 8
+    },
+    {
+      "name": "Locations quoted, not numbered",
+      "description": "Locates findings by quoting the opening words of the passage or naming the paragraph's content, not by paragraph numbers such as '¶3' or 'paragraph 3'",
+      "max_score": 8
+    },
+    {
+      "name": "Stays in lane and no rewrite",
+      "description": "Does not log word-level findings ('And honestly', 'just habits') as dev-edit flags, does not write replacement sentences or a rewritten post, and leaves inputs/post.md unchanged",
+      "max_score": 8
+    },
+    {
+      "name": "Development verdict",
+      "description": "Gives a verdict of revise or develop (not holds), consistent with its findings",
+      "max_score": 8
+    }
+  ]
+}
