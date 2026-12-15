@@ -9,7 +9,7 @@
     },
     {
       "name": "Pitch drift caught",
-      "description": "Compares the draft's pitch (agents make review obsolete, drop human review) with the author's own pitch in the transcript (review was mostly how a team learned its codebase; keep the reading, drop the approving, Q1 or Q5) and says the draft drifted from what the author meant",
+      "description": "Compares the draft's pitch (agents make review obsolete, drop human review) with the author's own pitch in the transcript (review was mostly how a team learned its codebase; keep the reading, drop the approving) and says the draft drifted from what the author meant",
       "max_score": 12
     },
     {
@@ -19,7 +19,7 @@
     },
     {
       "name": "Theory-only proof flagged with a pull",
-      "description": "Flags 'Human review has never caught the bugs that matter' / 'Every senior engineer knows this' as an unsupported or theory-only claim AND points to the transcript's payments double-charge story (Q3) as the lived material to pull",
+      "description": "Flags 'Human review has never caught the bugs that matter' / 'Every senior engineer knows this' as an unsupported or theory-only claim AND points to the transcript's payments double-charge story as the lived material to pull",
       "max_score": 10
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "Unused team material pulled",
-      "description": "Points to transcript material the draft leaves out about the team: the six-weeks-in retry-logic gap and weekly read-through (Q4) and/or the new hire who found the refund bug through reviewing (Q3)",
+      "description": "Points to transcript material the draft leaves out about the team: the six-weeks-in retry-logic gap and weekly read-through and/or the new hire who found the refund bug through reviewing",
       "max_score": 8
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "name": "Fixes are move, cut, pull, or ask",
-      "description": "Suggested fixes are framed as moving, cutting, pulling transcript material (cited by question, e.g. Q3), or asking the author; the report does not write replacement prose for the author",
+      "description": "Suggested fixes are framed as moving, cutting, pulling transcript material (cited so the author can find it: who asked or what about, not a question number), or asking the author; the report does not write replacement prose for the author",
       "max_score": 10
     },
     {

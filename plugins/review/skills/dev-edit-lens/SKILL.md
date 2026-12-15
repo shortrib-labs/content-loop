@@ -81,7 +81,7 @@ identity's audience. Then ask
 whether the author's own stakes are on the page: the tension or insecurity
 that makes it lived rather than theoretical. When stakes are thin, look in the
 transcript first. The Gross and Stern seats usually got them on the record.
-Point to the question that holds them. If the transcript has nothing, write
+Point to where they are: who asked, and what. If the transcript has nothing, write
 the finding as a question for the author.
 
 **5. Proof.** For each load-bearing claim, ask what backs it.
@@ -133,7 +133,9 @@ A suggested fix is one of four things:
 
 - **Move**: reorder sections or paragraphs.
 - **Cut**: the paragraph, section, or tangent.
-- **Pull**: transcript material the draft left out, cited by question.
+- **Pull**: transcript material the draft left out, cited the way the author
+  would remember it: who asked and what about ("what you told Stern when he
+  asked how much you were actually reading"). Never a question number.
 - **Ask**: a question for the author when the transcript can't fix it.
 
 Never write replacement prose. A structural gap with no material behind it
@@ -185,18 +187,20 @@ trouble, run this lens on the full draft.
 
 > Dev edit: revise, 3 flags.
 >
-> **Pitch**: the draft says "agents need managers"; you said "I stopped
-> treating agents like prompts the day Sandy missed a handoff" (Q4). The
-> draft drifted to the general claim.
+> **Pitch**: the draft argues that good engineering practice was always
+> partly fashion. When Klein asked which of your two claims the post is
+> about, you said "this post is about not being the loop." The draft drifted
+> to the other claim.
 >
-> - People, not artifact (¶2–6): five paragraphs on the eval harness, none on
->   what it changed for the team. Pull your answer to Gross Q7 on why it
->   mattered. Cut ¶4.
-> - Proof, theory-only (¶8): "leaders who keep building outlast the ones who
->   don't" has no lived anchor. Pull the State Street story (Terkel Q2).
+> - People, not artifact (¶2–5): four paragraphs on the eval scores, none on
+>   what your days looked like. Pull the sixteen-windows day you walked
+>   Terkel through. Cut ¶4.
+> - Proof, theory-only (¶7): "nobody was really judging the work" has no
+>   lived anchor. Pull your answer when Stern asked how much you were
+>   actually reading.
 > - Promise and payoff (close): the opening promises to say what changed and
->   the close calls readers to action on hiring. Ask: was hiring the point,
->   or a second piece?
+>   the close recommends a plugin. Ask: was the plugin the point, or a second
+>   piece?
 >
 > Watch-items: none
 
