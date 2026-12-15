@@ -1,14 +1,23 @@
 ---
 name: dev-edit-lens
-description: "Big-picture pass on whether a draft works as a whole: the spine and section order, the promise the opening makes and whether the ending pays it off, the stakes, whether the proof is lived or theory, whether the piece is about the people or the artifact, whether it reads as a field report or a vendor pitch, and how much more development it needs, checked against the interview transcript and the author's editorial identity. Flags, never scores or rewrites. Use when the author asks whether a piece works, holds together, or lands, wants a developmental edit or a structure check, or asks for the big picture before polishing: 'does this work', 'dev edit this', 'is the structure right', 'what's the piece actually about'. On a full draft it runs first, before the allergist, taste-lens, and guardrails-lens. Drafts only: not a `tessl change review` lens."
+description: "Big-picture pass on whether a draft works as a whole: the spine and section order, the promise the opening makes and whether the ending pays it off, the stakes, whether the proof is lived or theory, whether the piece is about the people or the artifact, whether it reads as a field report or a vendor pitch, and how much more development it needs, checked against the interview transcript and the author's editorial identity. Flags, never scores or rewrites. Use when the author asks for a developmental edit, a structure check, or the big picture before polishing: 'dev edit this', 'does this piece work', 'is the structure right', 'what's the piece actually about'. Not for a general review, fact-check, or argument check; that's guardrails-lens. When the drafting loop hands a finished draft to review, it runs first. Drafts only: not a `tessl change review` lens."
 ---
 
 # Dev-edit lens
 
-Does the piece work? Sentence polish waits. This lens runs first because a
-section that moves or goes makes every sentence fix in it wasted work. It
-produces a findings report and never rewrites. The drafter fixes each finding
-under the your-words rule.
+Does the piece work? Sentence polish waits. In the drafting loop's review this
+lens goes first, because a section that moves or goes makes every sentence fix
+in it wasted work. It produces a findings report and never rewrites. The
+drafter fixes each finding under the your-words rule.
+
+## When it runs
+
+- **Asked for by name or for a developmental edit.** Run it.
+- **The drafting loop hands off a finished draft.** Run it first.
+- **The author asked for another lens** (a review, a fact-check, an argument
+  check, a style pass, an AI-tell scan). Don't run this one. Run the lens they
+  asked for, in its own report format. If the piece looks structurally broken,
+  that lens can suggest a dev edit as its last line.
 
 ## Read first
 
@@ -191,7 +200,14 @@ trouble, run this lens on the full draft.
 >
 > Watch-items: none
 
-When the verdict is revise, tell the author to make the moves and cuts before
-the allergist runs. When it's develop, stop the review there: the sentence
-lenses would polish prose that's about to change. Otherwise hand off to the
-`allergist`, then `taste-lens`, then `guardrails-lens`.
+What comes next depends on the verdict:
+
+- **Holds.** Hand off to the `allergist`, then `taste-lens`, then
+  `guardrails-lens`.
+- **Revise.** Recommend making the moves and cuts before the sentence lenses
+  run.
+- **Develop.** Recommend holding the sentence lenses until the new material is
+  in, since they'd polish prose that's about to change.
+
+These are recommendations to the author. The verdict never cancels a lens the
+author asked for, and this report never stands in for another lens's report.

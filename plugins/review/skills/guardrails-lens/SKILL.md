@@ -87,8 +87,7 @@ parallel, read-only, over a diff. In that mode:
   `Guardrails: N flags.`, with no title or preamble before it.
 - **Under 10 findings**, list each under its pass heading.
 - **10 or more**, don't list them. Give counts per pass, the top three
-  patterns, and a recommendation to revise structure, starting with
-  `dev-edit-lens` on a full draft, before line edits.
+  patterns, and a recommendation to revise structure before line edits.
 - **Last line**, exactly `Watch-items: none` or `Watch-items:` and the items.
 
 > Guardrails: clean. Watch-items: none.

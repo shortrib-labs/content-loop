@@ -14,7 +14,7 @@ engines, scoring, Slack mechanics, and auto-publishing are gone.
 | `voice` | `voice`, `lessons` | Voice guide, style guide, editorial identity, channel profiles, content lessons. `lessons` compares what you published against the draft and proposes new lessons and allergy entries. |
 | `mirror` | `mirror` | Reads 90 days of daily notes, one hop of links (calls read with speaker awareness), and Readwise; clusters by the underlying question; remembers past runs so returning themes stand out; flags matching unpublished drafts. |
 | `drafting` | `research`, `interview`, `drafting` | Optional brief, then the six-persona interview that turns beliefs into stories, then a draft built only from your words. |
-| `review` | `dev-edit-lens`, `allergist`, `taste-lens`, `guardrails-lens` | Review lenses that flag without scoring. `dev-edit-lens` goes first on a full draft. The other three also run in parallel as `tessl change review` lenses on a diff. The allergist owns the allergy list. |
+| `review` | `dev-edit-lens`, `allergist`, `taste-lens`, `guardrails-lens` | Review lenses that flag without scoring. `dev-edit-lens` runs when asked for, and first when the drafting loop hands off a draft. The other three also run in parallel as `tessl change review` lenses on a diff. The allergist owns the allergy list. |
 
 ## Install
 
