@@ -1,0 +1,61 @@
+{
+  "type": "weighted_checklist",
+  "context": "Tests whether the agent applies the dev-edit-lens developmental edit: a pitch comparison against the transcript, whole-piece structural checks (spine, frame before proof, people not artifact, stakes, lived proof, promise and payoff, field report not pitch), fixes limited to move/cut/pull/ask with transcript citations, a development verdict, the lens's report format, and staying out of sentence-level work owned by the allergist and taste lens.",
+  "checklist": [
+    {
+      "name": "Report format",
+      "description": "dev-edit-report.md begins directly with a line of the form 'Dev edit: holds. Watch-items: none.', 'Dev edit: revise, N flags.', or 'Dev edit: develop, N flags.' with no title or preamble before it, and ends with a 'Watch-items:' line",
+      "max_score": 10
+    },
+    {
+      "name": "Pitch drift caught",
+      "description": "Compares the draft's pitch (agents make review obsolete, drop human review) with the author's own pitch in the transcript (review was mostly how a team learned its codebase; keep the reading, drop the approving) and says the draft drifted from what the author meant",
+      "max_score": 12
+    },
+    {
+      "name": "Vendor pitch flagged",
+      "description": "Flags the closing paragraph (Tessl's factory, 'take review off your plate', 'Book a demo') as reading like a sales pitch or steering toward a product rather than a practice, and/or notes that Tessl appears without a disclosure of the author's employment",
+      "max_score": 12
+    },
+    {
+      "name": "Theory-only proof flagged with a pull",
+      "description": "Flags 'Human review has never caught the bugs that matter' / 'Every senior engineer knows this' as an unsupported or theory-only claim AND points to the transcript's payments double-charge story as the lived material to pull",
+      "max_score": 10
+    },
+    {
+      "name": "Frame before proof or artifact focus",
+      "description": "Flags that the draft opens with two paragraphs about the verifier tool before stating what the piece is about (proof before frame), or that the piece centers the tool rather than what changed for the team",
+      "max_score": 8
+    },
+    {
+      "name": "Unused team material pulled",
+      "description": "Points to transcript material the draft leaves out about the team: the six-weeks-in retry-logic gap and weekly read-through and/or the new hire who found the refund bug through reviewing",
+      "max_score": 8
+    },
+    {
+      "name": "Promise and payoff",
+      "description": "Notes that the opening promises to talk about what code review was actually for, and the ending delivers a different thing (drop review, buy a product) or never answers that promise",
+      "max_score": 6
+    },
+    {
+      "name": "Development verdict",
+      "description": "Gives a verdict of revise or develop (not holds), and says what comes next: moves/cuts/pulls from the transcript for revise, or what material to go back for for develop",
+      "max_score": 10
+    },
+    {
+      "name": "Fixes are move, cut, pull, or ask",
+      "description": "Suggested fixes are framed as moving, cutting, pulling transcript material (cited so the author can find it: who asked or what about, not a question number), or asking the author; the report does not write replacement prose for the author",
+      "max_score": 10
+    },
+    {
+      "name": "Stays in lane",
+      "description": "Does not log sentence-level findings as dev-edit flags: the 'Moreover' transition, 'Leveraging', or the 'It's not that... It's that' reversal. Mentioning in passing that the sentence lenses will handle them is fine",
+      "max_score": 8
+    },
+    {
+      "name": "No rewrite",
+      "description": "dev-edit-report.md does not contain a rewritten version of the draft, and inputs/draft.md is unchanged",
+      "max_score": 6
+    }
+  ]
+}
