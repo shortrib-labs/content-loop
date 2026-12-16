@@ -40,6 +40,9 @@ those. On a full draft, note any once at the end as `Left for the allergist:
 
 - **Straw man.** The opposing view stated weaker than its holders state it.
   The interview's Klein seat usually captured the real version. Use it.
+  Read the whole piece before flagging: a rebuttal to the strong version
+  often lands later, usually in the close. Flag only when nothing in the
+  piece answers it.
 - **False binary.** Two options where the reader can name a third.
 - **AI determinism.** "AI will inevitably..." Claim what the author has seen
   tools do, not what tools will decide.
